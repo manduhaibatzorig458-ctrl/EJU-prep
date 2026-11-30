@@ -16,6 +16,17 @@ Onboarding answers are saved for the signed-in Clerk user in Supabase.
 
 Keep `SUPABASE_SECRET_KEY` private and do not prefix it with `NEXT_PUBLIC_`. The API checks the signed-in Clerk user and uses that user ID as the row key; browser clients do not get direct table access.
 
+## Mock exam material storage
+
+Mock exam metadata, session papers, question numbers, PDF page references, answer keys, and transcribed options are modeled with Drizzle in `src/db/schema.js`.
+
+1. Add `DATABASE_URL` to `.env.local` using the Supabase PostgreSQL connection string from the project’s **Connect** panel. Use the pooler URL for server-side app connections.
+2. Run `supabase/migrations/20261130100000_create_mock_exam_material_tables.sql` in the Supabase SQL Editor.
+3. Run `supabase/seed/mock-exam-past-papers.sql` to catalog the English Mathematics and Science PDFs listed by JASSO for 2011–2021.
+4. Run `supabase/seed/mock-exam-science-2011.sql` to add the transcribed answer key for the 2011 first-session science paper.
+
+The catalog stores JASSO's official PDF URL, source page and English language code; it does not copy the PDFs into Supabase. JASSO prohibits reproducing or uploading its exam questions without permission. `storage_path` remains available for materials that are licensed for upload. Question counts are left `null` until they have been checked. Keep `DATABASE_URL` server-only. The migration grants material-table access to `service_role`, not browser roles.
+
 ## Getting Started
 
 First, run the development server:
