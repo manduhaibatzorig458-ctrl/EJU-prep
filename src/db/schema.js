@@ -92,8 +92,6 @@ export const questions = pgTable(
       .references(() => mockExamSections.id, { onDelete: "cascade" }),
     questionNumber: integer("question_number").notNull(),
     pdfPageNumber: integer("pdf_page_number"),
-    pdfPageNumbers: integer("pdf_page_numbers").array(),
-    answerLetters: text("answer_letters").array(),
     promptText: text("prompt_text"),
     correctOptionNumber: integer("correct_option_number"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -109,14 +107,6 @@ export const questions = pgTable(
     pageCheck: check(
       "questions_pdf_page_check",
       sql`${table.pdfPageNumber} is null or ${table.pdfPageNumber} > 0`,
-    ),
-    pageNumbersCheck: check(
-      "questions_pdf_page_numbers_check",
-      sql`${table.pdfPageNumbers} is null or (cardinality(${table.pdfPageNumbers}) > 0 and array_position(${table.pdfPageNumbers}, null) is null and 0 < all(${table.pdfPageNumbers}))`,
-    ),
-    answerLettersCheck: check(
-      "questions_answer_letters_check",
-      sql`${table.answerLetters} is null or (cardinality(${table.answerLetters}) > 0 and array_position(${table.answerLetters}, null) is null and array_to_string(${table.answerLetters}, '') ~ '^[A-Z]+$' and length(array_to_string(${table.answerLetters}, '')) = cardinality(${table.answerLetters}))`,
     ),
     answerCheck: check(
       "questions_correct_option_check",

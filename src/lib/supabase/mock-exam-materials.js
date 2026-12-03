@@ -13,21 +13,21 @@ const sectionRowsSchema = z.array(
     language_code: z.literal("en"),
   }),
 );
-const mathematicsCourseOneSectionRowsSchema = z.array(
-  z.object({
-    id: z.string().uuid(),
-    source_url: z.string().url(),
-    source_page_url: z.string().url(),
-    language_code: z.literal("en"),
-  }),
-);
-const mathematicsCourseOneQuestionRowsSchema = z.array(
-  z.object({
-    question_number: z.number().int().positive(),
-    pdf_page_numbers: z.array(z.number().int().positive()).min(1),
-    answer_letters: z.array(z.string().regex(/^[A-Z]$/)).min(1),
-  }),
-);
+const mathematicsCourseOneQuestionGroupSchema = z.object({
+    questionNumber: z.number().int().positive(),
+    pdfPageNumbers: z.array(z.number().int().positive()).min(1),
+    answerLetters: z.array(z.string().regex(/^[A-Z]$/)).min(1),
+  });
+const mathematicsCourseOneManifestSchema = z.object({
+  schemaVersion: z.literal(1),
+  papers: z.array(
+    z.object({
+      year: z.number().int().min(1900),
+      sessionId: z.enum(["session-1", "session-2"]),
+      questionGroups: z.array(mathematicsCourseOneQuestionGroupSchema).length(6),
+    }),
+  ),
+});
 
 const paperMaterialRequestSchema = z.object({
   examYear: z.number().int().min(1900).max(2200),
@@ -85,75 +85,30 @@ async function getMathematicsCourseOnePaperData(materialRequest) {
   const requestResult = paperMaterialRequestSchema.safeParse(materialRequest);
   if (!requestResult.success) return null;
 
-  const config = getSupabaseServerConfig();
-  if (!config) return null;
+  const manifestBaseUrl = getMathematicsCourseOneQuestionPagesBaseUrl();
+  if (!manifestBaseUrl) return null;
 
   try {
-    const examsUrl = new URL("/rest/v1/mock_exams", config.supabaseUrl);
-    examsUrl.searchParams.set("select", "id");
-    examsUrl.searchParams.set("subject_code", "eq.mathematics");
-    examsUrl.searchParams.set("course_code", "eq.course1");
-    examsUrl.searchParams.set("exam_year", `eq.${requestResult.data.examYear}`);
-    examsUrl.searchParams.set("limit", "1");
+    const [material, manifestResponse] = await Promise.all([
+      getPaperMaterial("mathematics", "course1", requestResult.data),
+      fetch(new URL("question-layouts.json", manifestBaseUrl), { cache: "no-store" }),
+    ]);
+    if (!material || !manifestResponse.ok) return null;
 
-    const examResponse = await fetch(examsUrl, {
-      headers: { apikey: config.secretKey, Accept: "application/json" },
-      cache: "no-store",
-    });
-    if (!examResponse.ok) return null;
-
-    const examsResult = examRowsSchema.safeParse(await examResponse.json());
-    const examId = examsResult.success ? examsResult.data[0]?.id : null;
-    if (!examId) return null;
-
-    const sectionsUrl = new URL("/rest/v1/mock_exam_sections", config.supabaseUrl);
-    sectionsUrl.searchParams.set("select", "id,source_url,source_page_url,language_code");
-    sectionsUrl.searchParams.set("exam_id", `eq.${examId}`);
-    sectionsUrl.searchParams.set("section_code", `eq.${requestResult.data.sectionCode}`);
-    sectionsUrl.searchParams.set("language_code", "eq.en");
-    sectionsUrl.searchParams.set("limit", "1");
-
-    const sectionResponse = await fetch(sectionsUrl, {
-      headers: { apikey: config.secretKey, Accept: "application/json" },
-      cache: "no-store",
-    });
-    if (!sectionResponse.ok) return null;
-
-    const sectionsResult = mathematicsCourseOneSectionRowsSchema.safeParse(
-      await sectionResponse.json(),
+    const manifestResult = mathematicsCourseOneManifestSchema.safeParse(
+      await manifestResponse.json(),
     );
-    const section = sectionsResult.success ? sectionsResult.data[0] : null;
-    if (
-      !section ||
-      !isJassoUrl(section.source_url) ||
-      !isJassoUrl(section.source_page_url)
-    ) {
-      return null;
-    }
+    if (!manifestResult.success) return null;
 
-    const questionsUrl = new URL("/rest/v1/questions", config.supabaseUrl);
-    questionsUrl.searchParams.set("select", "question_number,pdf_page_numbers,answer_letters");
-    questionsUrl.searchParams.set("section_id", `eq.${section.id}`);
-    questionsUrl.searchParams.set("order", "question_number.asc");
-
-    const questionsResponse = await fetch(questionsUrl, {
-      headers: { apikey: config.secretKey, Accept: "application/json" },
-      cache: "no-store",
-    });
-    if (!questionsResponse.ok) return null;
-
-    const questionsResult = mathematicsCourseOneQuestionRowsSchema.safeParse(
-      await questionsResponse.json(),
+    const sessionId = requestResult.data.sectionCode.replace("_", "-");
+    const paper = manifestResult.data.papers.find(
+      (item) => item.year === requestResult.data.examYear && item.sessionId === sessionId,
     );
-    if (!questionsResult.success) return null;
+    if (!paper) return null;
 
     return {
-      sourcePageUrl: section.source_page_url,
-      questionGroups: questionsResult.data.map((question) => ({
-        questionNumber: question.question_number,
-        pdfPageNumbers: question.pdf_page_numbers,
-        answerLetters: question.answer_letters,
-      })),
+      ...material,
+      questionGroups: paper.questionGroups,
     };
   } catch {
     return null;
