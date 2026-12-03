@@ -1,0 +1,77 @@
+import "server-only";
+import { z } from "zod";
+import { getSupabaseServerConfig } from "./server";
+
+const examRowsSchema = z.array(
+  z.object({ id: z.string().min(1) }),
+);
+
+const sectionRowsSchema = z.array(
+  z.object({
+    source_url: z.string().url(),
+    source_page_url: z.string().url(),
+    language_code: z.literal("en"),
+  }),
+);
+
+export async function getPhysics2018SessionOneMaterial() {
+  const config = getSupabaseServerConfig();
+  if (!config) return null;
+
+  try {
+    const examsUrl = new URL("/rest/v1/mock_exams", config.supabaseUrl);
+    examsUrl.searchParams.set("select", "id");
+    examsUrl.searchParams.set("subject_code", "eq.physics");
+    examsUrl.searchParams.set("course_code", "eq.standard");
+    examsUrl.searchParams.set("exam_year", "eq.2018");
+    examsUrl.searchParams.set("limit", "1");
+
+    const examResponse = await fetch(examsUrl, {
+      headers: { apikey: config.secretKey, Accept: "application/json" },
+      cache: "no-store",
+    });
+    if (!examResponse.ok) return null;
+
+    const examsResult = examRowsSchema.safeParse(await examResponse.json());
+    const examId = examsResult.success ? examsResult.data[0]?.id : null;
+    if (!examId) return null;
+
+    const sectionsUrl = new URL("/rest/v1/mock_exam_sections", config.supabaseUrl);
+    sectionsUrl.searchParams.set("select", "source_url,source_page_url,language_code");
+    sectionsUrl.searchParams.set("exam_id", `eq.${examId}`);
+    sectionsUrl.searchParams.set("section_code", "eq.session_1");
+    sectionsUrl.searchParams.set("language_code", "eq.en");
+    sectionsUrl.searchParams.set("limit", "1");
+
+    const sectionResponse = await fetch(sectionsUrl, {
+      headers: { apikey: config.secretKey, Accept: "application/json" },
+      cache: "no-store",
+    });
+    if (!sectionResponse.ok) return null;
+
+    const sectionResult = sectionRowsSchema.safeParse(await sectionResponse.json());
+    const section = sectionResult.success ? sectionResult.data[0] : null;
+    if (!section || !isJassoUrl(section.source_url) || !isJassoUrl(section.source_page_url)) {
+      return null;
+    }
+
+    return {
+      sourceUrl: section.source_url,
+      sourcePageUrl: section.source_page_url,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function isJassoUrl(value) {
+  try {
+    const parsedUrl = new URL(value);
+    return (
+      parsedUrl.protocol === "https:" &&
+      (parsedUrl.hostname === "jasso.go.jp" || parsedUrl.hostname.endsWith(".jasso.go.jp"))
+    );
+  } catch {
+    return false;
+  }
+}
