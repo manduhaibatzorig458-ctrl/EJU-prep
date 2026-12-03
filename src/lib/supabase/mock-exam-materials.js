@@ -22,6 +22,7 @@ const paperMaterialRequestSchema = z.object({
 const physicsQuestionPagesBucket = "physics-question-pages";
 const chemistryQuestionPagesBucket = "chemistry-question-pages";
 const biologyQuestionPagesBucket = "biology-question-pages";
+const mathematicsCourseOneQuestionPagesBucket = "mathematics-course-one-question-pages";
 
 export function getPhysicsQuestionPagesBaseUrl() {
   return getQuestionPagesBaseUrl(physicsQuestionPagesBucket, "physics");
@@ -35,6 +36,10 @@ export function getBiologyQuestionPagesBaseUrl() {
   return getQuestionPagesBaseUrl(biologyQuestionPagesBucket, "biology");
 }
 
+export function getMathematicsCourseOneQuestionPagesBaseUrl() {
+  return getQuestionPagesBaseUrl(mathematicsCourseOneQuestionPagesBucket, "mathematics-course-one");
+}
+
 function getQuestionPagesBaseUrl(bucketName, subjectPath) {
   const config = getSupabaseServerConfig();
   if (!config) return null;
@@ -46,18 +51,22 @@ function getQuestionPagesBaseUrl(bucketName, subjectPath) {
 }
 
 export function getPhysicsPaperMaterial(materialRequest) {
-  return getPaperMaterial("physics", materialRequest);
+  return getPaperMaterial("physics", "standard", materialRequest);
 }
 
 export function getChemistryPaperMaterial(materialRequest) {
-  return getPaperMaterial("chemistry", materialRequest);
+  return getPaperMaterial("chemistry", "standard", materialRequest);
 }
 
 export function getBiologyPaperMaterial(materialRequest) {
-  return getPaperMaterial("biology", materialRequest);
+  return getPaperMaterial("biology", "standard", materialRequest);
 }
 
-async function getPaperMaterial(subjectCode, materialRequest) {
+export function getMathematicsCourseOnePaperMaterial(materialRequest) {
+  return getPaperMaterial("mathematics", "course1", materialRequest);
+}
+
+async function getPaperMaterial(subjectCode, courseCode, materialRequest) {
   const requestResult = paperMaterialRequestSchema.safeParse(materialRequest);
   if (!requestResult.success) return null;
 
@@ -68,7 +77,7 @@ async function getPaperMaterial(subjectCode, materialRequest) {
     const examsUrl = new URL("/rest/v1/mock_exams", config.supabaseUrl);
     examsUrl.searchParams.set("select", "id");
     examsUrl.searchParams.set("subject_code", `eq.${subjectCode}`);
-    examsUrl.searchParams.set("course_code", "eq.standard");
+    examsUrl.searchParams.set("course_code", `eq.${courseCode}`);
     examsUrl.searchParams.set("exam_year", `eq.${requestResult.data.examYear}`);
     examsUrl.searchParams.set("limit", "1");
 
