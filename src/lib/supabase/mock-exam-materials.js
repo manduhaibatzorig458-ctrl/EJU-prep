@@ -14,25 +14,42 @@ const sectionRowsSchema = z.array(
   }),
 );
 
-const physicsMaterialRequestSchema = z.object({
+const paperMaterialRequestSchema = z.object({
   examYear: z.number().int().min(1900).max(2200),
   sectionCode: z.enum(["session_1", "session_2"]),
 });
 
 const physicsQuestionPagesBucket = "physics-question-pages";
+const chemistryQuestionPagesBucket = "chemistry-question-pages";
 
 export function getPhysicsQuestionPagesBaseUrl() {
+  return getQuestionPagesBaseUrl(physicsQuestionPagesBucket, "physics");
+}
+
+export function getChemistryQuestionPagesBaseUrl() {
+  return getQuestionPagesBaseUrl(chemistryQuestionPagesBucket, "chemistry");
+}
+
+function getQuestionPagesBaseUrl(bucketName, subjectPath) {
   const config = getSupabaseServerConfig();
   if (!config) return null;
 
   return new URL(
-    `/storage/v1/object/public/${physicsQuestionPagesBucket}/physics/`,
+    `/storage/v1/object/public/${bucketName}/${subjectPath}/`,
     config.supabaseUrl,
   ).toString();
 }
 
-export async function getPhysicsPaperMaterial(materialRequest) {
-  const requestResult = physicsMaterialRequestSchema.safeParse(materialRequest);
+export function getPhysicsPaperMaterial(materialRequest) {
+  return getPaperMaterial("physics", materialRequest);
+}
+
+export function getChemistryPaperMaterial(materialRequest) {
+  return getPaperMaterial("chemistry", materialRequest);
+}
+
+async function getPaperMaterial(subjectCode, materialRequest) {
+  const requestResult = paperMaterialRequestSchema.safeParse(materialRequest);
   if (!requestResult.success) return null;
 
   const config = getSupabaseServerConfig();
@@ -41,7 +58,7 @@ export async function getPhysicsPaperMaterial(materialRequest) {
   try {
     const examsUrl = new URL("/rest/v1/mock_exams", config.supabaseUrl);
     examsUrl.searchParams.set("select", "id");
-    examsUrl.searchParams.set("subject_code", "eq.physics");
+    examsUrl.searchParams.set("subject_code", `eq.${subjectCode}`);
     examsUrl.searchParams.set("course_code", "eq.standard");
     examsUrl.searchParams.set("exam_year", `eq.${requestResult.data.examYear}`);
     examsUrl.searchParams.set("limit", "1");

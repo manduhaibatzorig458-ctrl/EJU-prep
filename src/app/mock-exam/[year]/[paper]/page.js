@@ -4,10 +4,14 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText } from "lucide-react";
 import OnboardingSidebar from "../../../onboarding/onboarding-sidebar";
 import {
+  getChemistryPaperMaterial,
+  getChemistryQuestionPagesBaseUrl,
   getPhysicsPaperMaterial,
   getPhysicsQuestionPagesBaseUrl,
 } from "../../../../lib/supabase/mock-exam-materials";
+import ChemistryQuestionPages from "./chemistry-question-pages";
 import PhysicsQuestionPages from "./physics-question-pages";
+import { hasPreparedChemistryPaper } from "../../chemistry-question-data";
 import { hasPreparedPhysicsPaper } from "../../physics-question-data";
 import {
   biologyExamYears,
@@ -49,8 +53,16 @@ async function MockExamPaperContent({ params, searchParams }) {
 
   const hasPhysicsQuestionPages =
     subjectId === "physics" && hasPreparedPhysicsPaper(examYear.year, paperId);
+  const hasChemistryQuestionPages =
+    subjectId === "chemistry" && hasPreparedChemistryPaper(examYear.year, paperId);
   const physicsMaterial = hasPhysicsQuestionPages
     ? await getPhysicsPaperMaterial({
+        examYear: examYear.year,
+        sectionCode: paperId.replace("-", "_"),
+      })
+    : null;
+  const chemistryMaterial = hasChemistryQuestionPages
+    ? await getChemistryPaperMaterial({
         examYear: examYear.year,
         sectionCode: paperId.replace("-", "_"),
       })
@@ -58,7 +70,10 @@ async function MockExamPaperContent({ params, searchParams }) {
   const physicsQuestionPagesBaseUrl = hasPhysicsQuestionPages
     ? getPhysicsQuestionPagesBaseUrl()
     : null;
-  const physicsQuestionCount = Math.floor(examYear.questionCount / examYear.papers.length);
+  const chemistryQuestionPagesBaseUrl = hasChemistryQuestionPages
+    ? getChemistryQuestionPagesBaseUrl()
+    : null;
+  const paperQuestionCount = Math.floor(examYear.questionCount / examYear.papers.length);
 
   return (
     <div className="mx-auto max-w-[920px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7">
@@ -96,7 +111,7 @@ async function MockExamPaperContent({ params, searchParams }) {
               </span>
               <div>
                 <h2 className="m-0 text-base font-semibold text-[#273243] sm:text-lg">
-                  Physics · {physicsQuestionCount} бодлого
+                  Physics · {paperQuestionCount} бодлого
                 </h2>
                 <p className="mb-0 mt-1 text-xs text-[#6d7887] sm:text-sm">
                   Бодлого бүр тусдаа A4 хуудсаар, хариулт нь доороо.
@@ -117,7 +132,41 @@ async function MockExamPaperContent({ params, searchParams }) {
           </section>
           <PhysicsQuestionPages
             imageBaseUrl={physicsQuestionPagesBaseUrl}
-            questionCount={physicsQuestionCount}
+            questionCount={paperQuestionCount}
+            sessionId={paperId}
+            year={examYear.year}
+          />
+        </>
+      ) : hasChemistryQuestionPages ? (
+        <>
+          <section className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e8eb] bg-white p-4 sm:p-5">
+            <div className="flex items-center gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e9eef6] text-[#355b90]">
+                <FileText className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="m-0 text-base font-semibold text-[#273243] sm:text-lg">
+                  Chemistry · {paperQuestionCount} асуулт
+                </h2>
+                <p className="mb-0 mt-1 text-xs text-[#6d7887] sm:text-sm">
+                  Эх PDF хуудсыг бүтнээр нь харуулж, тухайн хуудсын асуултын хариултыг доор бөглөнө.
+                </p>
+              </div>
+            </div>
+            {chemistryMaterial?.sourcePageUrl ? (
+              <a
+                className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-[#426ca7] transition-colors hover:bg-[#f2f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9]"
+                href={chemistryMaterial.sourcePageUrl}
+                rel="noreferrer"
+                target="_blank"
+              >
+                JASSO эх сурвалж
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
+          </section>
+          <ChemistryQuestionPages
+            imageBaseUrl={chemistryQuestionPagesBaseUrl}
             sessionId={paperId}
             year={examYear.year}
           />
