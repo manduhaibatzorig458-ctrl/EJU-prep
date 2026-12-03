@@ -18,10 +18,6 @@ import BiologyQuestionPages from "./biology-question-pages";
 import PhysicsQuestionPages from "./physics-question-pages";
 import MathematicsCourseOneQuestionPages from "./mathematics-course-one-question-pages";
 import { getBiologyQuestionPages, hasPreparedBiologyPaper } from "../../biology-question-data";
-import {
-  getMathematicsCourseOneQuestionPages,
-  hasPreparedMathematicsCourseOnePaper,
-} from "../../mathematics-course-one-question-data";
 import { hasPreparedChemistryPaper } from "../../chemistry-question-data";
 import { hasPreparedPhysicsPaper } from "../../physics-question-data";
 import {
@@ -68,10 +64,7 @@ async function MockExamPaperContent({ params, searchParams }) {
     subjectId === "chemistry" && hasPreparedChemistryPaper(examYear.year, paperId);
   const hasBiologyQuestionPages =
     subjectId === "biology" && hasPreparedBiologyPaper(examYear.year, paperId);
-  const hasMathematicsCourseOneQuestionPages =
-    subjectId === "mathematics" &&
-    courseId === "course1" &&
-    hasPreparedMathematicsCourseOnePaper(examYear.year, paperId);
+  const isMathematicsCourseOne = subjectId === "mathematics" && courseId === "course1";
   const physicsMaterial = hasPhysicsQuestionPages
     ? await getPhysicsPaperMaterial({
         examYear: examYear.year,
@@ -90,12 +83,14 @@ async function MockExamPaperContent({ params, searchParams }) {
         sectionCode: paperId.replace("-", "_"),
       })
     : null;
-  const mathematicsCourseOneMaterial = hasMathematicsCourseOneQuestionPages
+  const mathematicsCourseOneMaterial = isMathematicsCourseOne
     ? await getMathematicsCourseOnePaperMaterial({
         examYear: examYear.year,
         sectionCode: paperId.replace("-", "_"),
       })
     : null;
+  const hasMathematicsCourseOneQuestionPages =
+    (mathematicsCourseOneMaterial?.questionGroups.length || 0) > 0;
   const physicsQuestionPagesBaseUrl = hasPhysicsQuestionPages
     ? getPhysicsQuestionPagesBaseUrl()
     : null;
@@ -113,7 +108,7 @@ async function MockExamPaperContent({ params, searchParams }) {
   ).size;
   const paperQuestionCount = Math.floor(examYear.questionCount / examYear.papers.length);
   const mathematicsCourseOneQuestionCount = hasMathematicsCourseOneQuestionPages
-    ? getMathematicsCourseOneQuestionPages(examYear.year, paperId).length
+    ? mathematicsCourseOneMaterial.questionGroups.length
     : 0;
   const contentWidthClass = hasMathematicsCourseOneQuestionPages ? "max-w-[1560px]" : "max-w-[920px]";
 
@@ -278,6 +273,7 @@ async function MockExamPaperContent({ params, searchParams }) {
           <MathematicsCourseOneQuestionPages
             imageBaseUrl={mathematicsCourseOneQuestionPagesBaseUrl}
             sessionId={paperId}
+            questions={mathematicsCourseOneMaterial.questionGroups}
             year={examYear.year}
           />
         </>

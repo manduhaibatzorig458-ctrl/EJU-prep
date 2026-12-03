@@ -1,10 +1,7 @@
 import Image from "next/image";
 import MathematicsCourseOneAnswerEntry from "./mathematics-course-one-answer-entry";
-import { getMathematicsCourseOneQuestionPages } from "../../mathematics-course-one-question-data";
 
-export default function MathematicsCourseOneQuestionPages({ imageBaseUrl, year, sessionId }) {
-  const questions = getMathematicsCourseOneQuestionPages(year, sessionId);
-
+export default function MathematicsCourseOneQuestionPages({ imageBaseUrl, year, sessionId, questions }) {
   if (!imageBaseUrl || questions.length === 0) {
     return (
       <p role="alert" className="mt-6 rounded-xl bg-white px-4 py-3 text-sm text-[#6d7887]">
