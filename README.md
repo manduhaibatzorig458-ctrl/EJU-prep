@@ -25,7 +25,7 @@ Mock exam metadata, session papers, question numbers, PDF page references, answe
 3. Run `supabase/seed/mock-exam-past-papers.sql` to catalog the English Mathematics and Science PDFs listed by JASSO for 2011–2021.
 4. Run `supabase/seed/mock-exam-science-2011.sql` to add the transcribed answer key for the 2011 first-session science paper.
 
-The catalog stores JASSO's official PDF URL, source page and English language code; it does not copy the PDFs into Supabase. JASSO prohibits reproducing or uploading its exam questions without permission. `storage_path` remains available for materials that are licensed for upload. Question counts are left `null` until they have been checked. Keep `DATABASE_URL` server-only. The migration grants material-table access to `service_role`, not browser roles.
+The catalog stores JASSO's official PDF URL, source page and English language code; the source PDFs are not copied into Supabase. With JASSO permission, prepared Physics question-page JPEGs are stored in the public `physics-question-pages` Storage bucket under `physics/{year}/{session}/question-{number}.jpg`. Anyone with an asset URL can view objects in a public bucket. Keep `SUPABASE_SECRET_KEY` and `DATABASE_URL` server-only. The migration grants material-table access to `service_role`, not browser roles.
 
 ## Getting Started
 

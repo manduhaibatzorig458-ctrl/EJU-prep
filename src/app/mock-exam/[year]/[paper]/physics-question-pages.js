@@ -4,9 +4,22 @@ import { physicsQuestionOptionCountsByPaper } from "../../physics-question-data"
 
 const defaultOptionCount = 8;
 
-export default function PhysicsQuestionPages({ year, sessionId, questionCount }) {
+export default function PhysicsQuestionPages({
+  imageBaseUrl,
+  year,
+  sessionId,
+  questionCount,
+}) {
   const paperKey = `${year}-${sessionId}`;
   const questionOptionCounts = physicsQuestionOptionCountsByPaper[paperKey] || [];
+
+  if (!imageBaseUrl) {
+    return (
+      <p role="alert" className="mt-6 rounded-xl bg-white px-4 py-3 text-sm text-[#6d7887]">
+        Physics-ийн зургийн сангийн тохиргоо олдсонгүй.
+      </p>
+    );
+  }
 
   return (
     <ol aria-label={`${year} оны Physics шалгалтын бодлогууд`} className="m-0 mt-6 list-none space-y-6 p-0 sm:space-y-8">
@@ -32,7 +45,7 @@ export default function PhysicsQuestionPages({ year, sessionId, questionCount })
                   unoptimized
                   loading={questionNumber === 1 ? "eager" : "lazy"}
                   sizes="(max-width: 768px) 100vw, 720px"
-                  src={`/mock-exam/physics/${year}/${sessionId}/question-${questionLabel}.jpg`}
+                  src={`${imageBaseUrl}${year}/${sessionId}/question-${questionLabel}.jpg`}
                   width={1240}
                 />
               </figure>

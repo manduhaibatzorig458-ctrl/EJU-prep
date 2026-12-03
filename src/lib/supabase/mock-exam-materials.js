@@ -19,6 +19,18 @@ const physicsMaterialRequestSchema = z.object({
   sectionCode: z.enum(["session_1", "session_2"]),
 });
 
+const physicsQuestionPagesBucket = "physics-question-pages";
+
+export function getPhysicsQuestionPagesBaseUrl() {
+  const config = getSupabaseServerConfig();
+  if (!config) return null;
+
+  return new URL(
+    `/storage/v1/object/public/${physicsQuestionPagesBucket}/physics/`,
+    config.supabaseUrl,
+  ).toString();
+}
+
 export async function getPhysicsPaperMaterial(materialRequest) {
   const requestResult = physicsMaterialRequestSchema.safeParse(materialRequest);
   if (!requestResult.success) return null;

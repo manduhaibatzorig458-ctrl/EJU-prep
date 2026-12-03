@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText } from "lucide-react";
 import OnboardingSidebar from "../../../onboarding/onboarding-sidebar";
-import { getPhysicsPaperMaterial } from "../../../../lib/supabase/mock-exam-materials";
+import {
+  getPhysicsPaperMaterial,
+  getPhysicsQuestionPagesBaseUrl,
+} from "../../../../lib/supabase/mock-exam-materials";
 import PhysicsQuestionPages from "./physics-question-pages";
 import { hasPreparedPhysicsPaper } from "../../physics-question-data";
 import {
@@ -51,6 +54,9 @@ async function MockExamPaperContent({ params, searchParams }) {
         examYear: examYear.year,
         sectionCode: paperId.replace("-", "_"),
       })
+    : null;
+  const physicsQuestionPagesBaseUrl = hasPhysicsQuestionPages
+    ? getPhysicsQuestionPagesBaseUrl()
     : null;
   const physicsQuestionCount = Math.floor(examYear.questionCount / examYear.papers.length);
 
@@ -110,6 +116,7 @@ async function MockExamPaperContent({ params, searchParams }) {
             ) : null}
           </section>
           <PhysicsQuestionPages
+            imageBaseUrl={physicsQuestionPagesBaseUrl}
             questionCount={physicsQuestionCount}
             sessionId={paperId}
             year={examYear.year}
