@@ -4,13 +4,17 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText } from "lucide-react";
 import OnboardingSidebar from "../../../onboarding/onboarding-sidebar";
 import {
+  getBiologyPaperMaterial,
+  getBiologyQuestionPagesBaseUrl,
   getChemistryPaperMaterial,
   getChemistryQuestionPagesBaseUrl,
   getPhysicsPaperMaterial,
   getPhysicsQuestionPagesBaseUrl,
 } from "../../../../lib/supabase/mock-exam-materials";
 import ChemistryQuestionPages from "./chemistry-question-pages";
+import BiologyQuestionPages from "./biology-question-pages";
 import PhysicsQuestionPages from "./physics-question-pages";
+import { getBiologyQuestionPages, hasPreparedBiologyPaper } from "../../biology-question-data";
 import { hasPreparedChemistryPaper } from "../../chemistry-question-data";
 import { hasPreparedPhysicsPaper } from "../../physics-question-data";
 import {
@@ -55,6 +59,8 @@ async function MockExamPaperContent({ params, searchParams }) {
     subjectId === "physics" && hasPreparedPhysicsPaper(examYear.year, paperId);
   const hasChemistryQuestionPages =
     subjectId === "chemistry" && hasPreparedChemistryPaper(examYear.year, paperId);
+  const hasBiologyQuestionPages =
+    subjectId === "biology" && hasPreparedBiologyPaper(examYear.year, paperId);
   const physicsMaterial = hasPhysicsQuestionPages
     ? await getPhysicsPaperMaterial({
         examYear: examYear.year,
@@ -67,12 +73,24 @@ async function MockExamPaperContent({ params, searchParams }) {
         sectionCode: paperId.replace("-", "_"),
       })
     : null;
+  const biologyMaterial = hasBiologyQuestionPages
+    ? await getBiologyPaperMaterial({
+        examYear: examYear.year,
+        sectionCode: paperId.replace("-", "_"),
+      })
+    : null;
   const physicsQuestionPagesBaseUrl = hasPhysicsQuestionPages
     ? getPhysicsQuestionPagesBaseUrl()
     : null;
   const chemistryQuestionPagesBaseUrl = hasChemistryQuestionPages
     ? getChemistryQuestionPagesBaseUrl()
     : null;
+  const biologyQuestionPagesBaseUrl = hasBiologyQuestionPages
+    ? getBiologyQuestionPagesBaseUrl()
+    : null;
+  const biologyQuestionCount = new Set(
+    getBiologyQuestionPages(examYear.year, paperId).flatMap(({ questionNumbers }) => questionNumbers),
+  ).size;
   const paperQuestionCount = Math.floor(examYear.questionCount / examYear.papers.length);
 
   return (
@@ -167,6 +185,40 @@ async function MockExamPaperContent({ params, searchParams }) {
           </section>
           <ChemistryQuestionPages
             imageBaseUrl={chemistryQuestionPagesBaseUrl}
+            sessionId={paperId}
+            year={examYear.year}
+          />
+        </>
+      ) : hasBiologyQuestionPages ? (
+        <>
+          <section className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e8eb] bg-white p-4 sm:p-5">
+            <div className="flex items-center gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e9eef6] text-[#355b90]">
+                <FileText className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="m-0 text-base font-semibold text-[#273243] sm:text-lg">
+                  Biology · {biologyQuestionCount} асуулт
+                </h2>
+                <p className="mb-0 mt-1 text-xs text-[#6d7887] sm:text-sm">
+                  Эх PDF хуудсыг бүтнээр нь харуулж, тухайн хуудсын асуултын хариултыг доор бөглөнө.
+                </p>
+              </div>
+            </div>
+            {biologyMaterial?.sourcePageUrl ? (
+              <a
+                className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-[#426ca7] transition-colors hover:bg-[#f2f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9]"
+                href={biologyMaterial.sourcePageUrl}
+                rel="noreferrer"
+                target="_blank"
+              >
+                JASSO эх сурвалж
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
+          </section>
+          <BiologyQuestionPages
+            imageBaseUrl={biologyQuestionPagesBaseUrl}
             sessionId={paperId}
             year={examYear.year}
           />

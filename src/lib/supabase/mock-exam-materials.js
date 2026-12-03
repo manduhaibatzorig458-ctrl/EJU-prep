@@ -21,6 +21,7 @@ const paperMaterialRequestSchema = z.object({
 
 const physicsQuestionPagesBucket = "physics-question-pages";
 const chemistryQuestionPagesBucket = "chemistry-question-pages";
+const biologyQuestionPagesBucket = "biology-question-pages";
 
 export function getPhysicsQuestionPagesBaseUrl() {
   return getQuestionPagesBaseUrl(physicsQuestionPagesBucket, "physics");
@@ -28,6 +29,10 @@ export function getPhysicsQuestionPagesBaseUrl() {
 
 export function getChemistryQuestionPagesBaseUrl() {
   return getQuestionPagesBaseUrl(chemistryQuestionPagesBucket, "chemistry");
+}
+
+export function getBiologyQuestionPagesBaseUrl() {
+  return getQuestionPagesBaseUrl(biologyQuestionPagesBucket, "biology");
 }
 
 function getQuestionPagesBaseUrl(bucketName, subjectPath) {
@@ -46,6 +51,10 @@ export function getPhysicsPaperMaterial(materialRequest) {
 
 export function getChemistryPaperMaterial(materialRequest) {
   return getPaperMaterial("chemistry", materialRequest);
+}
+
+export function getBiologyPaperMaterial(materialRequest) {
+  return getPaperMaterial("biology", materialRequest);
 }
 
 async function getPaperMaterial(subjectCode, materialRequest) {

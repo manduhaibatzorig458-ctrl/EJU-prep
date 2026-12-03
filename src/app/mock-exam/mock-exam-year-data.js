@@ -120,7 +120,7 @@ export const biologyExamYears = [
   { year: 2021, questionCount: 34, papers: [sessionTwo, sessionOne] },
   { year: 2020, questionCount: 18, papers: [sessionTwo] },
   { year: 2019, questionCount: 18, papers: [sessionOne] },
-  { year: 2018, questionCount: 31, papers: [sessionTwo, sessionOne] },
+  { year: 2018, questionCount: 32, papers: [sessionTwo, sessionOne] },
   { year: 2017, questionCount: 36, papers: [sessionTwo, sessionOne] },
   { year: 2016, questionCount: 34, papers: [sessionTwo, sessionOne] },
   { year: 2015, questionCount: 32, papers: [sessionTwo, sessionOne] },
