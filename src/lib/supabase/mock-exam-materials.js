@@ -14,7 +14,15 @@ const sectionRowsSchema = z.array(
   }),
 );
 
-export async function getPhysics2018SessionOneMaterial() {
+const physicsMaterialRequestSchema = z.object({
+  examYear: z.number().int().min(1900).max(2200),
+  sectionCode: z.enum(["session_1", "session_2"]),
+});
+
+export async function getPhysicsPaperMaterial(materialRequest) {
+  const requestResult = physicsMaterialRequestSchema.safeParse(materialRequest);
+  if (!requestResult.success) return null;
+
   const config = getSupabaseServerConfig();
   if (!config) return null;
 
@@ -23,7 +31,7 @@ export async function getPhysics2018SessionOneMaterial() {
     examsUrl.searchParams.set("select", "id");
     examsUrl.searchParams.set("subject_code", "eq.physics");
     examsUrl.searchParams.set("course_code", "eq.standard");
-    examsUrl.searchParams.set("exam_year", "eq.2018");
+    examsUrl.searchParams.set("exam_year", `eq.${requestResult.data.examYear}`);
     examsUrl.searchParams.set("limit", "1");
 
     const examResponse = await fetch(examsUrl, {
@@ -39,7 +47,7 @@ export async function getPhysics2018SessionOneMaterial() {
     const sectionsUrl = new URL("/rest/v1/mock_exam_sections", config.supabaseUrl);
     sectionsUrl.searchParams.set("select", "source_url,source_page_url,language_code");
     sectionsUrl.searchParams.set("exam_id", `eq.${examId}`);
-    sectionsUrl.searchParams.set("section_code", "eq.session_1");
+    sectionsUrl.searchParams.set("section_code", `eq.${requestResult.data.sectionCode}`);
     sectionsUrl.searchParams.set("language_code", "eq.en");
     sectionsUrl.searchParams.set("limit", "1");
 

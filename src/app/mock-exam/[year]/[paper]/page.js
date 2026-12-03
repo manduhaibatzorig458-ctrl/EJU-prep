@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText } from "lucide-react";
 import OnboardingSidebar from "../../../onboarding/onboarding-sidebar";
-import { getPhysics2018SessionOneMaterial } from "../../../../lib/supabase/mock-exam-materials";
+import { getPhysicsPaperMaterial } from "../../../../lib/supabase/mock-exam-materials";
 import PhysicsQuestionPages from "./physics-question-pages";
+import { hasPreparedPhysicsPaper } from "../../physics-question-data";
 import {
   biologyExamYears,
   courseOneExamYears,
@@ -43,11 +44,15 @@ async function MockExamPaperContent({ params, searchParams }) {
     notFound();
   }
 
-  const isPhysics2018SessionOne =
-    subjectId === "physics" && year === "2018" && paperId === "session-1";
-  const physicsMaterial = isPhysics2018SessionOne
-    ? await getPhysics2018SessionOneMaterial()
+  const hasPhysicsQuestionPages =
+    subjectId === "physics" && hasPreparedPhysicsPaper(examYear.year, paperId);
+  const physicsMaterial = hasPhysicsQuestionPages
+    ? await getPhysicsPaperMaterial({
+        examYear: examYear.year,
+        sectionCode: paperId.replace("-", "_"),
+      })
     : null;
+  const physicsQuestionCount = Math.floor(examYear.questionCount / examYear.papers.length);
 
   return (
     <div className="mx-auto max-w-[920px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7">
@@ -76,7 +81,7 @@ async function MockExamPaperContent({ params, searchParams }) {
         <p className="mb-0 mt-2 text-sm text-[#6d7887] sm:text-base">{paper.label}</p>
       </header>
 
-      {isPhysics2018SessionOne ? (
+      {hasPhysicsQuestionPages ? (
         <>
           <section className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e8eb] bg-white p-4 sm:p-5">
             <div className="flex items-center gap-3">
@@ -85,7 +90,7 @@ async function MockExamPaperContent({ params, searchParams }) {
               </span>
               <div>
                 <h2 className="m-0 text-base font-semibold text-[#273243] sm:text-lg">
-                  Physics · 19 бодлого
+                  Physics · {physicsQuestionCount} бодлого
                 </h2>
                 <p className="mb-0 mt-1 text-xs text-[#6d7887] sm:text-sm">
                   Бодлого бүр тусдаа A4 хуудсаар, хариулт нь доороо.
@@ -104,7 +109,11 @@ async function MockExamPaperContent({ params, searchParams }) {
               </a>
             ) : null}
           </section>
-          <PhysicsQuestionPages />
+          <PhysicsQuestionPages
+            questionCount={physicsQuestionCount}
+            sessionId={paperId}
+            year={examYear.year}
+          />
         </>
       ) : (
         <section className="mt-7 rounded-2xl border border-[#e9e6de] bg-white p-5 sm:p-7">
