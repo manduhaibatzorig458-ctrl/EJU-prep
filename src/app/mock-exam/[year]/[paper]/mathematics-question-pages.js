@@ -23,7 +23,7 @@ export default function MathematicsQuestionPages({
     >
       {questions.map(({ questionNumber, pdfPageNumbers, answerLetters }, questionIndex) => {
         const hasContinuation = pdfPageNumbers.length > 1;
-        const pageFolder = courseLabel === "Course 2" ? "a4-clean/" : "";
+        const pageFolder = "a4-no-marks/";
 
         return (
           <li key={questionNumber}>
