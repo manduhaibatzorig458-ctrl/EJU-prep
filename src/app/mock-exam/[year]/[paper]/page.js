@@ -10,13 +10,15 @@ import {
   getChemistryQuestionPagesBaseUrl,
   getMathematicsCourseOnePaperMaterial,
   getMathematicsCourseOneQuestionPagesBaseUrl,
+  getMathematicsCourseTwoPaperMaterial,
+  getMathematicsCourseTwoQuestionPagesBaseUrl,
   getPhysicsPaperMaterial,
   getPhysicsQuestionPagesBaseUrl,
 } from "../../../../lib/supabase/mock-exam-materials";
 import ChemistryQuestionPages from "./chemistry-question-pages";
 import BiologyQuestionPages from "./biology-question-pages";
 import PhysicsQuestionPages from "./physics-question-pages";
-import MathematicsCourseOneQuestionPages from "./mathematics-course-one-question-pages";
+import MathematicsQuestionPages from "./mathematics-question-pages";
 import { getBiologyQuestionPages, hasPreparedBiologyPaper } from "../../biology-question-data";
 import { hasPreparedChemistryPaper } from "../../chemistry-question-data";
 import { hasPreparedPhysicsPaper } from "../../physics-question-data";
@@ -65,6 +67,7 @@ async function MockExamPaperContent({ params, searchParams }) {
   const hasBiologyQuestionPages =
     subjectId === "biology" && hasPreparedBiologyPaper(examYear.year, paperId);
   const isMathematicsCourseOne = subjectId === "mathematics" && courseId === "course1";
+  const isMathematicsCourseTwo = subjectId === "mathematics" && courseId === "course2";
   const physicsMaterial = hasPhysicsQuestionPages
     ? await getPhysicsPaperMaterial({
         examYear: examYear.year,
@@ -83,14 +86,18 @@ async function MockExamPaperContent({ params, searchParams }) {
         sectionCode: paperId.replace("-", "_"),
       })
     : null;
-  const mathematicsCourseOneMaterial = isMathematicsCourseOne
+  const mathematicsMaterial = isMathematicsCourseOne
     ? await getMathematicsCourseOnePaperMaterial({
         examYear: examYear.year,
         sectionCode: paperId.replace("-", "_"),
       })
-    : null;
-  const hasMathematicsCourseOneQuestionPages =
-    (mathematicsCourseOneMaterial?.questionGroups.length || 0) > 0;
+    : isMathematicsCourseTwo
+      ? await getMathematicsCourseTwoPaperMaterial({
+          examYear: examYear.year,
+          sectionCode: paperId.replace("-", "_"),
+        })
+      : null;
+  const hasMathematicsQuestionPages = (mathematicsMaterial?.questionGroups.length || 0) > 0;
   const physicsQuestionPagesBaseUrl = hasPhysicsQuestionPages
     ? getPhysicsQuestionPagesBaseUrl()
     : null;
@@ -100,17 +107,19 @@ async function MockExamPaperContent({ params, searchParams }) {
   const biologyQuestionPagesBaseUrl = hasBiologyQuestionPages
     ? getBiologyQuestionPagesBaseUrl()
     : null;
-  const mathematicsCourseOneQuestionPagesBaseUrl = hasMathematicsCourseOneQuestionPages
-    ? getMathematicsCourseOneQuestionPagesBaseUrl()
+  const mathematicsQuestionPagesBaseUrl = hasMathematicsQuestionPages
+    ? isMathematicsCourseOne
+      ? getMathematicsCourseOneQuestionPagesBaseUrl()
+      : getMathematicsCourseTwoQuestionPagesBaseUrl()
     : null;
   const biologyQuestionCount = new Set(
     getBiologyQuestionPages(examYear.year, paperId).flatMap(({ questionNumbers }) => questionNumbers),
   ).size;
   const paperQuestionCount = Math.floor(examYear.questionCount / examYear.papers.length);
-  const mathematicsCourseOneQuestionCount = hasMathematicsCourseOneQuestionPages
-    ? mathematicsCourseOneMaterial.questionGroups.length
+  const mathematicsQuestionCount = hasMathematicsQuestionPages
+    ? mathematicsMaterial.questionGroups.length
     : 0;
-  const contentWidthClass = hasMathematicsCourseOneQuestionPages ? "max-w-[1560px]" : "max-w-[920px]";
+  const contentWidthClass = hasMathematicsQuestionPages ? "max-w-[1560px]" : "max-w-[920px]";
 
   return (
     <div className={`mx-auto ${contentWidthClass} px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7`}>
@@ -242,7 +251,7 @@ async function MockExamPaperContent({ params, searchParams }) {
             year={examYear.year}
           />
         </>
-      ) : hasMathematicsCourseOneQuestionPages ? (
+      ) : hasMathematicsQuestionPages ? (
         <>
           <section className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e8eb] bg-white p-4 sm:p-5">
             <div className="flex items-center gap-3">
@@ -251,17 +260,17 @@ async function MockExamPaperContent({ params, searchParams }) {
               </span>
               <div>
                 <h2 className="m-0 text-base font-semibold text-[#273243] sm:text-lg">
-                  Mathematics Course 1 · {mathematicsCourseOneQuestionCount} бодлого
+                  Mathematics {courseLabel} · {mathematicsQuestionCount} бодлого
                 </h2>
                 <p className="mb-0 mt-1 text-xs text-[#6d7887] sm:text-sm">
                   Бодлого бүрийн эх A4 хуудсыг бүтнээр нь харуулж, хариултыг доор үсгээр нь бөглөнө.
                 </p>
               </div>
             </div>
-            {mathematicsCourseOneMaterial?.sourcePageUrl ? (
+            {mathematicsMaterial?.sourcePageUrl ? (
               <a
                 className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-[#426ca7] transition-colors hover:bg-[#f2f6fb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9]"
-                href={mathematicsCourseOneMaterial.sourcePageUrl}
+                href={mathematicsMaterial.sourcePageUrl}
                 rel="noreferrer"
                 target="_blank"
               >
@@ -270,10 +279,11 @@ async function MockExamPaperContent({ params, searchParams }) {
               </a>
             ) : null}
           </section>
-          <MathematicsCourseOneQuestionPages
-            imageBaseUrl={mathematicsCourseOneQuestionPagesBaseUrl}
+          <MathematicsQuestionPages
+            courseLabel={courseLabel}
+            imageBaseUrl={mathematicsQuestionPagesBaseUrl}
             sessionId={paperId}
-            questions={mathematicsCourseOneMaterial.questionGroups}
+            questions={mathematicsMaterial.questionGroups}
             year={examYear.year}
           />
         </>

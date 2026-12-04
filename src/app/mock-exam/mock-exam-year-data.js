@@ -12,7 +12,7 @@ export const courseTwoExamYears = [
   { year: 2019, questionCount: 6, papers: [sessionOne] },
   { year: 2018, questionCount: 12, papers: [sessionTwo, sessionOne] },
   { year: 2017, questionCount: 12, papers: [sessionTwo, sessionOne] },
-  { year: 2016, questionCount: 12, papers: [sessionTwo, sessionOne] },
+  { year: 2016, questionCount: 6, papers: [sessionTwo] },
   { year: 2015, questionCount: 12, papers: [sessionTwo, sessionOne] },
   { year: 2014, questionCount: 12, papers: [sessionTwo, sessionOne] },
   { year: 2013, questionCount: 12, papers: [sessionTwo, sessionOne] },

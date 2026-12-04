@@ -1,4 +1,4 @@
-export default function MathematicsCourseOneAnswerEntry({ questionNumber, answerLetters }) {
+export default function MathematicsAnswerEntry({ questionNumber, answerLetters }) {
   if (answerLetters.length === 0) return null;
 
   return (

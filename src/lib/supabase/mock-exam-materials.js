@@ -13,18 +13,18 @@ const sectionRowsSchema = z.array(
     language_code: z.literal("en"),
   }),
 );
-const mathematicsCourseOneQuestionGroupSchema = z.object({
-    questionNumber: z.number().int().positive(),
-    pdfPageNumbers: z.array(z.number().int().positive()).min(1),
-    answerLetters: z.array(z.string().regex(/^[A-Z]$/)).min(1),
-  });
-const mathematicsCourseOneManifestSchema = z.object({
+const mathematicsQuestionGroupSchema = z.object({
+  questionNumber: z.number().int().positive(),
+  pdfPageNumbers: z.array(z.number().int().positive()).min(1),
+  answerLetters: z.array(z.string().regex(/^[A-Z]$/)).min(1),
+});
+const mathematicsQuestionPagesManifestSchema = z.object({
   schemaVersion: z.literal(1),
   papers: z.array(
     z.object({
       year: z.number().int().min(1900),
       sessionId: z.enum(["session-1", "session-2"]),
-      questionGroups: z.array(mathematicsCourseOneQuestionGroupSchema).length(6),
+      questionGroups: z.array(mathematicsQuestionGroupSchema).length(6),
     }),
   ),
 });
@@ -55,6 +55,10 @@ export function getMathematicsCourseOneQuestionPagesBaseUrl() {
   return getQuestionPagesBaseUrl(mathematicsCourseOneQuestionPagesBucket, "mathematics-course-one");
 }
 
+export function getMathematicsCourseTwoQuestionPagesBaseUrl() {
+  return getQuestionPagesBaseUrl(mathematicsCourseOneQuestionPagesBucket, "mathematics-course-two");
+}
+
 function getQuestionPagesBaseUrl(bucketName, subjectPath) {
   const config = getSupabaseServerConfig();
   if (!config) return null;
@@ -78,24 +82,31 @@ export function getBiologyPaperMaterial(materialRequest) {
 }
 
 export function getMathematicsCourseOnePaperMaterial(materialRequest) {
-  return getMathematicsCourseOnePaperData(materialRequest);
+  return getMathematicsPaperData("course1", "mathematics-course-one", materialRequest);
 }
 
-async function getMathematicsCourseOnePaperData(materialRequest) {
+export function getMathematicsCourseTwoPaperMaterial(materialRequest) {
+  return getMathematicsPaperData("course2", "mathematics-course-two", materialRequest);
+}
+
+async function getMathematicsPaperData(courseCode, subjectPath, materialRequest) {
   const requestResult = paperMaterialRequestSchema.safeParse(materialRequest);
   if (!requestResult.success) return null;
 
-  const manifestBaseUrl = getMathematicsCourseOneQuestionPagesBaseUrl();
+  const manifestBaseUrl = getQuestionPagesBaseUrl(
+    mathematicsCourseOneQuestionPagesBucket,
+    subjectPath,
+  );
   if (!manifestBaseUrl) return null;
 
   try {
     const [material, manifestResponse] = await Promise.all([
-      getPaperMaterial("mathematics", "course1", requestResult.data),
+      getPaperMaterial("mathematics", courseCode, requestResult.data),
       fetch(new URL("question-layouts.json", manifestBaseUrl), { cache: "no-store" }),
     ]);
     if (!material || !manifestResponse.ok) return null;
 
-    const manifestResult = mathematicsCourseOneManifestSchema.safeParse(
+    const manifestResult = mathematicsQuestionPagesManifestSchema.safeParse(
       await manifestResponse.json(),
     );
     if (!manifestResult.success) return null;

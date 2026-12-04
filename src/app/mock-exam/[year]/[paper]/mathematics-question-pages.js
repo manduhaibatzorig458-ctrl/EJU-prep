@@ -1,18 +1,24 @@
 import Image from "next/image";
-import MathematicsCourseOneAnswerEntry from "./mathematics-course-one-answer-entry";
+import MathematicsAnswerEntry from "./mathematics-answer-entry";
 
-export default function MathematicsCourseOneQuestionPages({ imageBaseUrl, year, sessionId, questions }) {
+export default function MathematicsQuestionPages({
+  courseLabel,
+  imageBaseUrl,
+  year,
+  sessionId,
+  questions,
+}) {
   if (!imageBaseUrl || questions.length === 0) {
     return (
       <p role="alert" className="mt-6 rounded-xl bg-white px-4 py-3 text-sm text-[#6d7887]">
-        Mathematics Course 1-ийн хуудасны зургийн сангийн тохиргоо олдсонгүй.
+        Mathematics {courseLabel}-ийн хуудасны зургийн сангийн тохиргоо олдсонгүй.
       </p>
     );
   }
 
   return (
     <ol
-      aria-label={`${year} оны Mathematics Course 1 бодлогууд`}
+      aria-label={`${year} оны Mathematics ${courseLabel} бодлогууд`}
       className="m-0 mt-6 list-none space-y-7 p-0 sm:space-y-9"
     >
       {questions.map(({ questionNumber, pdfPageNumbers, answerLetters }, questionIndex) => {
@@ -35,7 +41,7 @@ export default function MathematicsCourseOneQuestionPages({ imageBaseUrl, year, 
 
                   return (
                     <Image
-                      alt={`${year} оны Mathematics Course 1-ийн ${questionNumber}-р бодлогын эх PDF-ийн ${pdfPageNumber}-р хуудас${hasContinuation && pageIndex === 1 ? " (үргэлжлэл)" : ""}`}
+                      alt={`${year} оны Mathematics ${courseLabel}-ийн ${questionNumber}-р бодлогын эх PDF-ийн ${pdfPageNumber}-р хуудас${hasContinuation && pageIndex > 0 ? " (үргэлжлэл)" : ""}`}
                       className={`mx-auto h-auto w-full rounded-[3px] bg-white shadow-[0_2px_12px_rgba(45,63,82,0.08)] ${hasContinuation ? "" : "max-w-[780px]"}`}
                       height={1754}
                       key={pdfPageNumber}
@@ -48,7 +54,7 @@ export default function MathematicsCourseOneQuestionPages({ imageBaseUrl, year, 
                   );
                 })}
               </div>
-              <MathematicsCourseOneAnswerEntry
+              <MathematicsAnswerEntry
                 answerLetters={answerLetters}
                 questionNumber={questionNumber}
               />
