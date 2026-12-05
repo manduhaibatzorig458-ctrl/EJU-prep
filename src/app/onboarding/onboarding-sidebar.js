@@ -141,11 +141,11 @@ function SuspendedSidebarContent() {
 export default function OnboardingSidebar() {
   return (
     <>
-      <aside className="sticky top-0 hidden h-svh overflow-y-auto border-r border-[#e9e6de] bg-[var(--japanese-paper)] lg:block">
+      <aside className="sticky top-0 hidden h-svh overflow-y-auto border-r border-[#e9e6de] bg-(--japanese-paper) lg:block">
         <SuspendedSidebarContent />
       </aside>
 
-      <details className="border-b border-[#e9e6de] bg-[var(--japanese-paper)] lg:hidden">
+      <details className="border-b border-[#e9e6de] bg-(--japanese-paper) lg:hidden">
         <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-5 text-sm font-semibold text-[#273242] marker:hidden">
           <span className="grid size-8 place-content-center gap-1 rounded-lg border border-[#e9e6de] bg-white">
             <span className="h-0.5 w-3.5 rounded-full bg-current" />

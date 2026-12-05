@@ -48,7 +48,7 @@ const questions = [
 ];
 
 const optionBaseClasses =
-  "flex min-h-[58px] w-full items-center justify-between gap-4 rounded-xl border px-5 py-4 text-left text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-blue)] focus-visible:ring-offset-2";
+  "flex min-h-[58px] w-full items-center justify-between gap-4 rounded-xl border px-5 py-4 text-left text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-blue) focus-visible:ring-offset-2";
 
 const initialSubjectAnswers = {
   scienceSubjects: [],
@@ -342,7 +342,7 @@ export default function OnboardingQuestionnaire() {
 
   return (
     <section
-      className="mx-auto flex min-h-svh w-[min(calc(100%_-_48px),760px)] flex-col justify-start pt-8 pb-8 max-[560px]:w-[calc(100%_-_40px)] sm:pt-12 sm:pb-14"
+      className="mx-auto flex min-h-svh w-[min(calc(100%-48px),760px)] flex-col justify-start pt-8 pb-8 max-[560px]:w-[calc(100%-40px)] sm:pt-12 sm:pb-14"
       aria-live="polite"
     >
       {!isComplete && !isLoadingSavedAnswers && (
@@ -429,11 +429,11 @@ export default function OnboardingQuestionnaire() {
                     aria-pressed={isSelected}
                     className={`${
                       isStructuredOption
-                        ? "flex min-h-[128px] w-full items-center justify-between gap-3 rounded-2xl border px-4 py-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-blue)] focus-visible:ring-offset-2"
+                        ? "flex min-h-32 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-blue) focus-visible:ring-offset-2"
                         : optionBaseClasses
                     } ${
                       isSelected
-                        ? "border-[var(--brand-blue)] bg-[#f2f6fb] text-[#171b2b]"
+                        ? "border-(--brand-blue) bg-[#f2f6fb] text-[#171b2b]"
                         : "border-[#e9e6de] bg-white text-[#273242] hover:border-[#9aacc5] hover:bg-[#fbfaf7]"
                     }`}
                     disabled={isTransitioning}
@@ -455,7 +455,7 @@ export default function OnboardingQuestionnaire() {
                         <span
                           className={`grid size-5 shrink-0 place-items-center rounded-full border ${
                             isSelected
-                              ? "border-[var(--brand-blue)] bg-[var(--brand-blue)] text-white"
+                              ? "border-(--brand-blue) bg-(--brand-blue) text-white"
                               : "border-[#c9cdd3] bg-white text-transparent"
                           }`}
                           aria-hidden="true"
@@ -469,7 +469,7 @@ export default function OnboardingQuestionnaire() {
                         <span
                           className={`grid size-5 place-items-center rounded-full border ${
                             isSelected
-                              ? "border-[var(--brand-blue)] bg-[var(--brand-blue)] text-white"
+                              ? "border-(--brand-blue) bg-(--brand-blue) text-white"
                               : "border-[#c9cdd3] text-transparent"
                           }`}
                           aria-hidden="true"
@@ -486,7 +486,7 @@ export default function OnboardingQuestionnaire() {
 
           <div className="mt-7 flex items-center justify-start border-t border-[#e9e6de] pt-5">
             <button
-              className="inline-flex min-h-10 items-center rounded-full border border-[#e2e5e8] px-4 text-sm font-medium text-[#293444] transition hover:border-[var(--brand-blue)] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex min-h-10 items-center rounded-full border border-[#e2e5e8] px-4 text-sm font-medium text-[#293444] transition hover:border-(--brand-blue) disabled:cursor-not-allowed disabled:opacity-45"
               disabled={currentIndex === 0}
               onClick={goBack}
               type="button"

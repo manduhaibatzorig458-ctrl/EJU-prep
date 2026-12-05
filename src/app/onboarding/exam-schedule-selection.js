@@ -11,7 +11,7 @@ const fieldClass =
 function SelectionMark({ isSelected }) {
   return (
     <span
-      className={`grid size-[18px] shrink-0 place-items-center rounded-full border ${
+      className={`grid size-4.5 shrink-0 place-items-center rounded-full border ${
         isSelected
           ? "border-[#5b91c9] bg-[#5b91c9] text-white"
           : "border-[#cbd2d9] bg-white text-transparent"
@@ -63,7 +63,7 @@ export default function ExamScheduleSelection({
           return (
             <button
               aria-pressed={isSelected}
-              className={`flex min-h-[78px] items-center gap-3 rounded-2xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 ${
+              className={`flex min-h-19.5 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 ${
                 isSelected
                   ? "border-[#80b8ec] bg-[#f2f8fd]"
                   : "border-[#e2e5e8] bg-white hover:border-[#b4c5d5]"
@@ -73,7 +73,7 @@ export default function ExamScheduleSelection({
               type="button"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f1f3f4] text-[#526171]">
-                <CalendarDays className="size-[18px]" aria-hidden="true" />
+                <CalendarDays className="size-4.5" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-[#202a36]">{option.label}</span>
