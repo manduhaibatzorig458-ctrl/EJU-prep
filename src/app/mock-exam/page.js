@@ -5,7 +5,7 @@ import MockExamIndex from "./mock-exam-index";
 async function MockExamPageContent({ searchParams }) {
   const { course, subject } = await searchParams;
   const initialCourseId = course === "course1" ? "course1" : "course2";
-  const initialSubjectId = ["physics", "chemistry", "biology"].includes(subject)
+  const initialSubjectId = ["physics", "chemistry", "biology", "general-subject"].includes(subject)
     ? subject
     : "mathematics";
 

@@ -28,6 +28,22 @@ const mathematicsQuestionPagesManifestSchema = z.object({
     }),
   ),
 });
+const generalSubjectQuestionPagesManifestSchema = z.object({
+  schemaVersion: z.literal(1),
+  papers: z.array(
+    z.object({
+      year: z.number().int().min(1900),
+      sessionId: z.enum(["session-1", "session-2"]),
+      questionCount: z.number().int().positive(),
+      pages: z.array(
+        z.object({
+          pdfPageNumber: z.number().int().positive(),
+          answerNumbers: z.array(z.number().int().positive()),
+        }),
+      ).min(1),
+    }),
+  ),
+});
 
 const paperMaterialRequestSchema = z.object({
   examYear: z.number().int().min(1900).max(2200),
@@ -38,6 +54,7 @@ const physicsQuestionPagesBucket = "physics-question-pages";
 const chemistryQuestionPagesBucket = "chemistry-question-pages";
 const biologyQuestionPagesBucket = "biology-question-pages";
 const mathematicsCourseOneQuestionPagesBucket = "mathematics-course-one-question-pages";
+const generalSubjectQuestionPagesBucket = "general-subject-question-pages";
 
 export function getPhysicsQuestionPagesBaseUrl() {
   return getQuestionPagesBaseUrl(physicsQuestionPagesBucket, "physics");
@@ -49,6 +66,10 @@ export function getChemistryQuestionPagesBaseUrl() {
 
 export function getBiologyQuestionPagesBaseUrl() {
   return getQuestionPagesBaseUrl(biologyQuestionPagesBucket, "biology");
+}
+
+export function getGeneralSubjectQuestionPagesBaseUrl() {
+  return getQuestionPagesBaseUrl(generalSubjectQuestionPagesBucket, "general-subject");
 }
 
 export function getMathematicsCourseOneQuestionPagesBaseUrl() {
@@ -79,6 +100,44 @@ export function getChemistryPaperMaterial(materialRequest) {
 
 export function getBiologyPaperMaterial(materialRequest) {
   return getPaperMaterial("biology", "standard", materialRequest);
+}
+
+export async function getGeneralSubjectPaperMaterial(materialRequest) {
+  const requestResult = paperMaterialRequestSchema.safeParse(materialRequest);
+  if (!requestResult.success) return null;
+
+  const manifestBaseUrl = getQuestionPagesBaseUrl(
+    generalSubjectQuestionPagesBucket,
+    "general-subject",
+  );
+  if (!manifestBaseUrl) return null;
+
+  try {
+    const [material, manifestResponse] = await Promise.all([
+      getPaperMaterial("general_subject", "standard", requestResult.data),
+      fetch(new URL("question-layouts.json", manifestBaseUrl), { cache: "no-store" }),
+    ]);
+    if (!material || !manifestResponse.ok) return null;
+
+    const manifestResult = generalSubjectQuestionPagesManifestSchema.safeParse(
+      await manifestResponse.json(),
+    );
+    if (!manifestResult.success) return null;
+
+    const sessionId = requestResult.data.sectionCode.replace("_", "-");
+    const paper = manifestResult.data.papers.find(
+      (item) => item.year === requestResult.data.examYear && item.sessionId === sessionId,
+    );
+    if (!paper) return null;
+
+    return {
+      ...material,
+      questionCount: paper.questionCount,
+      pages: paper.pages,
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function getMathematicsCourseOnePaperMaterial(materialRequest) {

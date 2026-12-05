@@ -138,3 +138,14 @@ export const biologyExamYears = [
   { year: 2003, questionCount: 26, papers: [sessionTwo, sessionOne] },
   { year: 2002, questionCount: 28, papers: [sessionTwo, sessionOne] },
 ];
+
+export const generalSubjectExamYears = [
+  { year: 2018, questionCount: 38, papers: [sessionOne] },
+  { year: 2017, questionCount: 75, papers: [sessionTwo, sessionOne] },
+  { year: 2016, questionCount: 76, papers: [sessionTwo, sessionOne] },
+  { year: 2015, questionCount: 73, papers: [sessionTwo, sessionOne] },
+  { year: 2014, questionCount: 75, papers: [sessionTwo, sessionOne] },
+  { year: 2013, questionCount: 75, papers: [sessionTwo, sessionOne] },
+  { year: 2012, questionCount: 75, papers: [sessionTwo, sessionOne] },
+  { year: 2011, questionCount: 76, papers: [sessionTwo, sessionOne] },
+];

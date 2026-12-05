@@ -129,7 +129,8 @@ export default function MockExamIndex({
       {activeSubject.id === "mathematics" ||
       activeSubject.id === "physics" ||
       activeSubject.id === "chemistry" ||
-      activeSubject.id === "biology" ? (
+      activeSubject.id === "biology" ||
+      activeSubject.id === "general-subject" ? (
         <MockExamYearIndex subjectId={activeSubject.id} courseId={activeCourse.id} />
       ) : (
         <MockExamEmptyIndex

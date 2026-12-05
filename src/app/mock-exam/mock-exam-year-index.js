@@ -4,6 +4,7 @@ import {
   courseOneExamYears,
   courseTwoExamYears,
   physicsExamYears,
+  generalSubjectExamYears,
 } from "./mock-exam-year-data";
 import Link from "next/link";
 
@@ -12,6 +13,7 @@ export default function MockExamYearIndex({ subjectId, courseId }) {
     physics: physicsExamYears,
     chemistry: chemistryExamYears,
     biology: biologyExamYears,
+    "general-subject": generalSubjectExamYears,
   };
   const examYears =
     examYearsBySubject[subjectId] ||
@@ -20,6 +22,7 @@ export default function MockExamYearIndex({ subjectId, courseId }) {
     physics: "Физикийн",
     chemistry: "Химийн",
     biology: "Биологийн",
+    "general-subject": "Japan and the World",
     mathematics: "Математикийн",
   };
   const sectionLabel = `${subjectLabels[subjectId]} жилийн шалгалтын жагсаалт`;
