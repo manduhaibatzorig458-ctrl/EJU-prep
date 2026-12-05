@@ -6,64 +6,81 @@ with paper_sources (
   science_pdf_url,
   mathematics_pdf_url
 ) as (
-  values
-    (2021, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2024/09/05/2021_1question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2024/09/05/2021_1question_math_e_1.pdf'),
-    (2020, 'session_2',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2024/04/26/2020_2question_science_e.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2024/04/26/2020_2question_math_e.pdf'),
-    (2019, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/01/25/2019_1question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/01/25/2019_1question_math_e_1.pdf'),
-    (2018, 'session_2',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/01/24/2018_2question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/01/24/2018_2question_math_e_1.pdf'),
-    (2018, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/09/10/2018_1question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/09/10/2018_1question_math_e_1.pdf'),
-    (2017, 'session_2',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/04/15/2017_2question_science_e.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/04/15/2017_2question_math_e.pdf'),
-    (2017, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2017_1question_science_e.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2017_1question_math_e.pdf'),
-    (2016, 'session_2',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2016_2question_science_e.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2016_2question_math_e.pdf'),
-    (2016, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2016_1question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2016_1question_math_1.pdf'),
-    (2015, 'session_2',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2015_2question_science_e.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2015_2question_math_e.pdf'),
-    (2015, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2015_1question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2015_1question_math_e_1.pdf'),
-    (2014, 'session_2',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2014_2question_science_e.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2014_2question_math_e.pdf'),
-    (2014, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2014_1question_science_e_2.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2014_1question_math_e_2.pdf'),
-    (2013, 'session_2',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2013_2question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2013_2question_math_e_1.pdf'),
-    (2013, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2013_1question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2013_1question_math_e_1.pdf'),
-    (2012, 'session_2',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2012_2question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2012_2question_math_e_1.pdf'),
-    (2012, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2012_1question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2012_1question_math_e_1.pdf'),
-    (2011, 'session_2',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2011_2question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2011_2question_math_e_1.pdf'),
-    (2011, 'session_1',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2011_1question_science_e_1.pdf',
-      'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2011_1question_math_e_1.pdf')
+  select 2021, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2024/09/05/2021_1question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2024/09/05/2021_1question_math_e_1.pdf'
+  union all
+  select 2020, 'session_2',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2024/04/26/2020_2question_science_e.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2024/04/26/2020_2question_math_e.pdf'
+  union all
+  select 2019, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/01/25/2019_1question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/01/25/2019_1question_math_e_1.pdf'
+  union all
+  select 2018, 'session_2',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/01/24/2018_2question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/01/24/2018_2question_math_e_1.pdf'
+  union all
+  select 2018, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/09/10/2018_1question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/09/10/2018_1question_math_e_1.pdf'
+  union all
+  select 2017, 'session_2',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/04/15/2017_2question_science_e.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/04/15/2017_2question_math_e.pdf'
+  union all
+  select 2017, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2017_1question_science_e.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2017_1question_math_e.pdf'
+  union all
+  select 2016, 'session_2',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2016_2question_science_e.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2016_2question_math_e.pdf'
+  union all
+  select 2016, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2016_1question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2016_1question_math_1.pdf'
+  union all
+  select 2015, 'session_2',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2015_2question_science_e.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2015_2question_math_e.pdf'
+  union all
+  select 2015, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2015_1question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2015_1question_math_e_1.pdf'
+  union all
+  select 2014, 'session_2',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2014_2question_science_e.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2014_2question_math_e.pdf'
+  union all
+  select 2014, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2014_1question_science_e_2.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2014_1question_math_e_2.pdf'
+  union all
+  select 2013, 'session_2',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2013_2question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2013_2question_math_e_1.pdf'
+  union all
+  select 2013, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2013_1question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2013_1question_math_e_1.pdf'
+  union all
+  select 2012, 'session_2',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2012_2question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2012_2question_math_e_1.pdf'
+  union all
+  select 2012, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2012_1question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2022/03/11/2012_1question_math_e_1.pdf'
+  union all
+  select 2011, 'session_2',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2011_2question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2011_2question_math_e_1.pdf'
+  union all
+  select 2011, 'session_1',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2011_1question_science_e_1.pdf',
+    'https://www.jasso.go.jp/en/ryugaku/eju/examinee/pastpaper_sample/__icsFiles/afieldfile/2021/03/23/2011_1question_math_e_1.pdf'
 ),
 exam_seed as (
   select distinct
@@ -72,12 +89,16 @@ exam_seed as (
     paper_sources.exam_year,
     paper_sources.exam_year::text || ' EJU ' || subjects.title_suffix as title
   from paper_sources
-  cross join (values
-    ('mathematics', 'course1', 'Mathematics Course 1'),
-    ('mathematics', 'course2', 'Mathematics Course 2'),
-    ('physics', 'standard', 'Physics'),
-    ('chemistry', 'standard', 'Chemistry'),
-    ('biology', 'standard', 'Biology')
+  cross join (
+    select 'mathematics', 'course1', 'Mathematics Course 1'
+    union all
+    select 'mathematics', 'course2', 'Mathematics Course 2'
+    union all
+    select 'physics', 'standard', 'Physics'
+    union all
+    select 'chemistry', 'standard', 'Chemistry'
+    union all
+    select 'biology', 'standard', 'Biology'
   ) as subjects(subject_code, course_code, title_suffix)
 ),
 upserted_exams as (
@@ -108,12 +129,16 @@ section_seed as (
       case paper_sources.section_code when 'session_1' then '1' else '2' end ||
       '.html' as source_page_url
   from paper_sources
-  cross join (values
-    ('mathematics', 'course1'),
-    ('mathematics', 'course2'),
-    ('physics', 'standard'),
-    ('chemistry', 'standard'),
-    ('biology', 'standard')
+  cross join (
+    select 'mathematics', 'course1'
+    union all
+    select 'mathematics', 'course2'
+    union all
+    select 'physics', 'standard'
+    union all
+    select 'chemistry', 'standard'
+    union all
+    select 'biology', 'standard'
   ) as subjects(subject_code, course_code)
 )
 insert into public.mock_exam_sections as existing_section (
