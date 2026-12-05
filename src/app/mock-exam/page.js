@@ -19,7 +19,7 @@ function MockExamPageFallback() {
     <div
       aria-busy="true"
       aria-label="Mock exam жагсаалт ачаалж байна"
-      className="mx-auto max-w-[1280px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7"
+      className="mx-auto max-w-7xl px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7"
     >
       <div className="h-3 w-44 rounded-full bg-[#e9e6de]" />
       <div className="mt-5 h-8 w-64 max-w-full rounded-lg bg-[#e9e6de]" />
@@ -30,9 +30,9 @@ function MockExamPageFallback() {
 
 export default function MockExamPage({ searchParams }) {
   return (
-    <div className="min-h-svh bg-[var(--japanese-paper)] text-[#171b2b] lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+    <div className="min-h-svh bg-(--japanese-paper) text-[#171b2b] lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <OnboardingSidebar />
-      <main className="min-h-svh min-w-0 overflow-x-hidden bg-[var(--japanese-paper)] lg:h-svh lg:min-h-0 lg:overflow-y-auto lg:overscroll-y-contain">
+      <main className="min-h-svh min-w-0 overflow-x-hidden bg-(--japanese-paper) lg:h-svh lg:min-h-0 lg:overflow-y-auto lg:overscroll-y-contain">
         <Suspense fallback={<MockExamPageFallback />}>
           <MockExamPageContent searchParams={searchParams} />
         </Suspense>

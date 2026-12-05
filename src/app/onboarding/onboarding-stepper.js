@@ -17,7 +17,7 @@ export default function OnboardingStepper({ completedSteps, totalSteps }) {
             aria-hidden="true"
             className={`grid size-8 shrink-0 place-items-center rounded-full border text-sm font-medium transition-colors sm:size-10 ${
               step <= completedSteps
-                ? "border-[var(--brand-blue)] bg-[var(--brand-blue)] text-white"
+                ? "border-(--brand-blue) bg-(--brand-blue) text-white"
                 : "border-[#dedede] bg-[#f3f3f3] text-[#666]"
             }`}
           >
@@ -27,7 +27,7 @@ export default function OnboardingStepper({ completedSteps, totalSteps }) {
             <span
               aria-hidden="true"
               className={`h-0.5 min-w-1 flex-1 transition-colors ${
-                step <= completedSteps ? "bg-[var(--brand-blue)]" : "bg-[#dedede]"
+                step <= completedSteps ? "bg-(--brand-blue)" : "bg-[#dedede]"
               }`}
             />
           )}

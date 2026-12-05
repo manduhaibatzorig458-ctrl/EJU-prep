@@ -65,7 +65,7 @@ export default function MockExamIndex({
   const activeCourse = mathCourses.find((course) => course.id === activeCourseId) || mathCourses[0];
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7">
       <header>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="m-0 text-[10px] font-semibold tracking-[0.17em] text-[#6d7887] sm:text-xs">

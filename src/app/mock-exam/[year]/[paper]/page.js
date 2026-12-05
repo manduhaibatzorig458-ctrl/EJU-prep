@@ -134,7 +134,7 @@ async function MockExamPaperContent({ params, searchParams }) {
   const mathematicsQuestionCount = hasMathematicsQuestionPages
     ? mathematicsMaterial.questionGroups.length
     : 0;
-  const contentWidthClass = hasMathematicsQuestionPages ? "max-w-[1560px]" : "max-w-[920px]";
+  const contentWidthClass = hasMathematicsQuestionPages ? "max-w-[1560px]" : "max-w-230";
 
   return (
     <div className={`mx-auto ${contentWidthClass} px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7`}>
@@ -354,7 +354,7 @@ async function MockExamPaperContent({ params, searchParams }) {
 
 function MockExamPaperFallback() {
   return (
-    <div aria-busy="true" className="mx-auto max-w-[920px] px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7">
+    <div aria-busy="true" className="mx-auto max-w-230 px-4 pb-8 pt-5 sm:px-6 sm:pb-10 lg:px-8 lg:pt-7">
       <div className="h-3 w-44 rounded-full bg-[#e9e6de]" />
       <div className="mt-7 h-8 w-64 max-w-full rounded-lg bg-[#e9e6de]" />
       <div className="mt-7 h-36 rounded-2xl border border-[#e9e6de] bg-white" />
@@ -364,9 +364,9 @@ function MockExamPaperFallback() {
 
 export default function MockExamPaperPage({ params, searchParams }) {
   return (
-    <div className="min-h-svh bg-[var(--japanese-paper)] text-[#171b2b] lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+    <div className="min-h-svh bg-(--japanese-paper) text-[#171b2b] lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <OnboardingSidebar />
-      <main className="min-h-svh min-w-0 overflow-x-hidden bg-[var(--japanese-paper)] lg:h-svh lg:min-h-0 lg:overflow-y-auto lg:overscroll-y-contain">
+      <main className="min-h-svh min-w-0 overflow-x-hidden bg-(--japanese-paper) lg:h-svh lg:min-h-0 lg:overflow-y-auto lg:overscroll-y-contain">
         <Suspense fallback={<MockExamPaperFallback />}>
           <MockExamPaperContent params={params} searchParams={searchParams} />
         </Suspense>

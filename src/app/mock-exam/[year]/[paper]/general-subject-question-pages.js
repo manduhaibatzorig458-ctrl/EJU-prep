@@ -29,7 +29,7 @@ export default function GeneralSubjectQuestionPages({
             <article>
               <Image
                 alt={`${year} оны Japan and the World шалгалтын эх PDF-ийн ${pdfPageNumber}-р хуудас`}
-                className="mx-auto h-auto w-full max-w-[720px] bg-white shadow-[0_2px_12px_rgba(45,63,82,0.08)]"
+                className="mx-auto h-auto w-full max-w-180 bg-white shadow-[0_2px_12px_rgba(45,63,82,0.08)]"
                 height={1754}
                 loading={index === 0 ? "eager" : "lazy"}
                 sizes="(max-width: 768px) 100vw, 720px"

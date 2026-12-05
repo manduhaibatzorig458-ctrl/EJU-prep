@@ -42,7 +42,7 @@ export default function MathematicsQuestionPages({
                     return (
                       <Image
                         alt={`${year} оны Mathematics ${courseLabel}-ийн ${questionNumber}-р бодлогын эх PDF-ийн ${pdfPageNumber}-р хуудас${hasContinuation && pageIndex > 0 ? " (үргэлжлэл)" : ""}`}
-                        className="mx-auto h-auto w-full max-w-[720px] rounded-sm bg-white shadow-sm"
+                        className="mx-auto h-auto w-full max-w-180 rounded-sm bg-white shadow-sm"
                         height={1754}
                         key={pdfPageNumber}
                         loading={questionIndex === 0 && pageIndex === 0 ? "eager" : "lazy"}

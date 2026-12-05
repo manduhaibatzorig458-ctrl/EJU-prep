@@ -40,7 +40,7 @@ export default function PhysicsQuestionPages({
               <figure className="m-0 border-y border-[#e5e8eb] bg-[#f5f5f3] p-2 sm:p-4">
                 <Image
                   alt={`${year} оны Physics шалгалтын ${questionNumber}-р бодлогын эх хуудас`}
-                  className="mx-auto h-auto w-full max-w-[720px] rounded-sm bg-white shadow-sm"
+                  className="mx-auto h-auto w-full max-w-180 rounded-sm bg-white shadow-sm"
                   height={1754}
                   unoptimized
                   loading={questionNumber === 1 ? "eager" : "lazy"}

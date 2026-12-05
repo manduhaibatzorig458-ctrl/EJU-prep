@@ -10,7 +10,7 @@ export default function GeneralSubjectAnswerEntry({ answerNumbers }) {
   return (
     <section
       aria-label="Хариултын бөглөх хэсэг"
-      className="mx-auto mt-4 w-full max-w-[720px] rounded-xl bg-white px-4 py-4 sm:px-5"
+      className="mx-auto mt-4 w-full max-w-180 rounded-xl bg-white px-4 py-4 sm:px-5"
     >
       <h3 className="m-0 text-sm font-semibold text-[#273243] sm:text-base">
         Хариултаа бөглөх

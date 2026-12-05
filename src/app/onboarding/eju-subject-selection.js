@@ -50,7 +50,7 @@ const mathChoices = [
 function SelectionMark({ isSelected }) {
   return (
     <span
-      className={`grid size-[18px] shrink-0 place-items-center rounded-full border ${
+      className={`grid size-4.5 shrink-0 place-items-center rounded-full border ${
         isSelected
           ? "border-[#5b91c9] bg-[#5b91c9] text-white"
           : "border-[#cbd2d9] bg-white text-transparent"
@@ -74,7 +74,7 @@ function CompactChoice({ title, description, isSelected, onClick, Icon = Sigma, 
   return (
     <button
       aria-pressed={isSelected}
-      className={`flex min-h-[112px] w-full flex-col rounded-2xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`flex min-h-28 w-full flex-col rounded-2xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
         isSelected
           ? "border-[#80b8ec] bg-[#f2f8fd]"
           : "border-[#e2e5e8] bg-white hover:border-[#b4c5d5]"
@@ -85,7 +85,7 @@ function CompactChoice({ title, description, isSelected, onClick, Icon = Sigma, 
     >
       <span className="mb-3 flex w-full items-start justify-between">
         <ChoiceIcon>
-          <Icon className="size-[17px]" aria-hidden="true" />
+          <Icon className="size-4.25" aria-hidden="true" />
         </ChoiceIcon>
         <SelectionMark isSelected={isSelected} />
       </span>
@@ -103,7 +103,7 @@ function WideChoice({ title, description, isSelected, onClick, Icon = CircleHelp
   return (
     <button
       aria-pressed={isSelected}
-      className={`flex min-h-[62px] w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 ${
+      className={`flex min-h-15.5 w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 ${
         isSelected
           ? "border-[#80b8ec] bg-[#f2f8fd]"
           : "border-[#e2e5e8] bg-white hover:border-[#b4c5d5]"
@@ -112,12 +112,12 @@ function WideChoice({ title, description, isSelected, onClick, Icon = CircleHelp
       type="button"
     >
       <ChoiceIcon>
-        <Icon className="size-[17px]" aria-hidden="true" />
+        <Icon className="size-4.25" aria-hidden="true" />
       </ChoiceIcon>
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-semibold text-[#202a36]">{title}</span>
         {description && (
-          <span className="mt-1 block text-[10px] leading-[1.5] text-[#78828e]">
+          <span className="mt-1 block text-[10px] leading-normal text-[#78828e]">
             {description}
           </span>
         )}

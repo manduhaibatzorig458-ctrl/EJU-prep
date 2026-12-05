@@ -33,7 +33,7 @@ export default function MockExamYearIndex({ subjectId, courseId }) {
         {examYears.map((examYear) => {
           return (
             <li key={examYear.year}>
-              <article className="flex min-h-[8.5rem] flex-col justify-between rounded-2xl border border-[#e9e6de] bg-white p-3 shadow-[0_3px_12px_rgba(45,63,82,0.035)] transition-colors hover:border-[#c8d3df] sm:p-3.5">
+              <article className="flex min-h-34 flex-col justify-between rounded-2xl border border-[#e9e6de] bg-white p-3 shadow-[0_3px_12px_rgba(45,63,82,0.035)] transition-colors hover:border-[#c8d3df] sm:p-3.5">
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                   <span className="grid size-9 place-items-center rounded-xl bg-[#e9eef6] text-xs font-semibold text-[#355b90]">
                     {String(examYear.year).slice(-2)}

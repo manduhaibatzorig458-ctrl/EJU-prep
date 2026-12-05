@@ -70,13 +70,13 @@ export default function OnboardingCompletionSummary({
 
   return (
     <div>
-      <span className="mb-5 grid size-12 place-items-center rounded-full bg-[#e8f2fb] text-[var(--brand-blue)]">
+      <span className="mb-5 grid size-12 place-items-center rounded-full bg-[#e8f2fb] text-(--brand-blue)">
         <Sparkles className="size-5" aria-hidden="true" />
       </span>
-      <h2 className="m-0 text-2xl font-[760] tracking-[-0.05em] sm:text-3xl">
+      <h2 className="m-0 text-2xl font-[760] tracking-tighter sm:text-3xl">
         Тохиргоо дууслаа. Эхэлцгээе!
       </h2>
-      <p className="mb-0 mt-3 max-w-[680px] text-sm leading-6 text-[#687383]">
+      <p className="mb-0 mt-3 max-w-170 text-sm leading-6 text-[#687383]">
         Сонгосон хичээл, шалгалтын хугацаа болон зорилтот оноог энд нэгтгэлээ. Хариултаа шалгаж, хүсвэл өөрчилж болно.
       </p>
 
@@ -107,7 +107,7 @@ export default function OnboardingCompletionSummary({
             {saveError}
           </p>
           <button
-            className="inline-flex min-h-9 items-center justify-center rounded-full border border-[#dfe3e8] px-4 text-sm font-semibold text-[#293444] transition hover:border-[var(--brand-blue)] disabled:opacity-50"
+            className="inline-flex min-h-9 items-center justify-center rounded-full border border-[#dfe3e8] px-4 text-sm font-semibold text-[#293444] transition hover:border-(--brand-blue) disabled:opacity-50"
             disabled={saveStatus === "saving"}
             onClick={onRetrySave}
             type="button"
@@ -118,7 +118,7 @@ export default function OnboardingCompletionSummary({
       )}
 
       <button
-        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-[#dfe3e8] px-5 text-sm font-semibold text-[#293444] transition hover:border-[var(--brand-blue)] hover:bg-[#f2f0ea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-blue)] disabled:opacity-50"
+        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-[#dfe3e8] px-5 text-sm font-semibold text-[#293444] transition hover:border-(--brand-blue) hover:bg-[#f2f0ea] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--brand-blue) disabled:opacity-50"
         disabled={saveStatus === "saving"}
         onClick={onReviewAnswers}
         type="button"
