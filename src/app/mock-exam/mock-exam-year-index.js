@@ -5,7 +5,7 @@ import {
   courseTwoExamYears,
   physicsExamYears,
   generalSubjectExamYears,
-} from "./mock-exam-year-data";
+} from "../../features/mock-exam/data/mock-exam-year-data";
 import Link from "next/link";
 
 export default function MockExamYearIndex({ subjectId, courseId }) {

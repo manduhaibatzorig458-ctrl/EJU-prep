@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ChemistryAnswerEntry from "./chemistry-answer-entry";
-import { getChemistryQuestionPages } from "../../chemistry-question-data";
+import { getChemistryQuestionPages } from "../../../../features/mock-exam/data/chemistry-question-data";
 
 export default function ChemistryQuestionPages({ imageBaseUrl, year, sessionId }) {
   const pages = getChemistryQuestionPages(year, sessionId);

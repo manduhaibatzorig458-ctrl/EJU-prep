@@ -1,6 +1,6 @@
 import Image from "next/image";
 import BiologyAnswerEntry from "./biology-answer-entry";
-import { getBiologyQuestionPages } from "../../biology-question-data";
+import { getBiologyQuestionPages } from "../../../../features/mock-exam/data/biology-question-data";
 
 export default function BiologyQuestionPages({ imageBaseUrl, year, sessionId }) {
   const pages = getBiologyQuestionPages(year, sessionId);

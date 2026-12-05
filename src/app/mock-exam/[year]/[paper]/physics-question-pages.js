@@ -1,6 +1,6 @@
 import Image from "next/image";
 import PhysicsAnswerEntry from "./physics-answer-entry";
-import { physicsQuestionOptionCountsByPaper } from "../../physics-question-data";
+import { physicsQuestionOptionCountsByPaper } from "../../../../features/mock-exam/data/physics-question-data";
 
 const defaultOptionCount = 8;
 
