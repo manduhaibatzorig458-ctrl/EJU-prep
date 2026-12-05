@@ -52,7 +52,7 @@ export default function AuthLayout({ children, formLabel }) {
 
   return (
     <>
-      <header className="border-b border-[#e9e6de] bg-[var(--japanese-paper)]">
+      <header className="border-b border-[#e9e6de] bg-(--japanese-paper)">
         <nav className={authHeaderClasses} aria-label="Үндсэн цэс">
           <EjuBrand tone="black" />
           <div className={authNavigationClasses}>
@@ -94,15 +94,15 @@ export default function AuthLayout({ children, formLabel }) {
         >
           <div className={authStoryInnerClasses}>
             <div className={authStoryCopyClasses}>
-              <h1 className="m-0 max-w-[600px] text-[#171b2b] text-[clamp(50px,5vw,76px)] font-[760] tracking-[-0.065em] leading-[1.2] max-[820px]:text-[clamp(38px,7vw,54px)] max-[560px]:text-[clamp(34px,9vw,44px)] max-[560px]:leading-[1.08]" id="auth-story-title">
+              <h1 className="m-0 max-w-150 text-[#171b2b] text-[clamp(50px,5vw,76px)] font-[760] tracking-[-0.065em] leading-[1.2] max-[820px]:text-[clamp(38px,7vw,54px)] max-[560px]:text-[clamp(34px,9vw,44px)] max-[560px]:leading-[1.08]" id="auth-story-title">
                 {isLoginPage ? (
                   <>
-                    <span className="text-[var(--brand-blue)]">Бэлтгэл-ээ</span>{" "}
+                    <span className="text-(--brand-blue)">Бэлтгэл-ээ</span>{" "}
                     үргэлжлүүлье.
                   </>
                 ) : (
                   <>
-                    <span className="text-[var(--brand-blue)]">EJU-дээ</span>{" "}
+                    <span className="text-(--brand-blue)">EJU-дээ</span>{" "}
                     бэлдэж
                     <br />
                     эхэлцгээе.
