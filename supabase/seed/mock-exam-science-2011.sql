@@ -178,4 +178,39 @@ on conflict (section_id, question_number) do update
 set correct_option_number = excluded.correct_option_number,
     updated_at = now();
 
+with biology_answer_seed(question_number, correct_option_number) as (
+  values
+  (1, 7),
+  (2, 3),
+  (3, 1),
+  (4, 4),
+  (5, 2),
+  (6, 6),
+  (7, 2),
+  (8, 3),
+  (9, 5),
+  (10, 8),
+  (11, 4),
+  (12, 3),
+  (13, 7),
+  (14, 2),
+  (15, 2),
+  (16, 1),
+  (17, 3),
+  (18, 6)
+)
+insert into public.questions (section_id, question_number, correct_option_number)
+select sections.id, biology_answer_seed.question_number, biology_answer_seed.correct_option_number
+from biology_answer_seed
+join public.mock_exams exams
+  on exams.subject_code = 'biology'
+  and exams.course_code = 'standard'
+  and exams.exam_year = 2011
+join public.mock_exam_sections sections
+  on sections.exam_id = exams.id
+  and sections.section_code = 'session_1'
+on conflict (section_id, question_number) do update
+set correct_option_number = excluded.correct_option_number,
+    updated_at = now();
+
 commit;
