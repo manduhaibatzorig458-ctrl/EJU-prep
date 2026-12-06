@@ -1,5 +1,5 @@
-import Image from "next/image";
 import ChemistryAnswerEntry from "./chemistry-answer-entry";
+import MockExamMaterialCard, { formatQuestionRange } from "./mock-exam-material-card";
 import { getChemistryQuestionPages } from "../../../../features/mock-exam/data/chemistry-question-data";
 
 export default function ChemistryQuestionPages({ imageBaseUrl, year, sessionId }) {
@@ -20,19 +20,16 @@ export default function ChemistryQuestionPages({ imageBaseUrl, year, sessionId }
 
         return (
           <li key={pdfPageNumber}>
-            <article>
-              <Image
-                alt={`${year} оны Chemistry шалгалтын эх PDF-ийн ${pdfPageNumber}-р хуудас`}
-                className="mx-auto h-auto w-full max-w-180 bg-white shadow-[0_2px_12px_rgba(45,63,82,0.08)]"
-                height={1754}
-                loading={index === 0 ? "eager" : "lazy"}
-                sizes="(max-width: 768px) 100vw, 720px"
-                src={`${imageBaseUrl}${year}/${sessionId}/page-${pageLabel}.jpg`}
-                unoptimized
-                width={1240}
-              />
+            <MockExamMaterialCard
+              imageAlt={`${year} оны Chemistry шалгалтын эх PDF-ийн ${pdfPageNumber}-р хуудас`}
+              imageLoading={index === 0 ? "eager" : "lazy"}
+              imageSrc={`${imageBaseUrl}${year}/${sessionId}/page-${pageLabel}.jpg`}
+              pageCount={pages.length}
+              pageIndex={index}
+              title={formatQuestionRange(questionNumbers)}
+            >
               <ChemistryAnswerEntry questionNumbers={questionNumbers} />
-            </article>
+            </MockExamMaterialCard>
           </li>
         );
       })}

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import BiologyAnswerEntry from "./biology-answer-entry";
+import MockExamMaterialCard, { formatQuestionRange } from "./mock-exam-material-card";
 import { getBiologyQuestionPages } from "../../../../features/mock-exam/data/biology-question-data";
 
 export default function BiologyQuestionPages({ imageBaseUrl, year, sessionId }) {
@@ -20,19 +20,16 @@ export default function BiologyQuestionPages({ imageBaseUrl, year, sessionId }) 
 
         return (
           <li key={pdfPageNumber}>
-            <article>
-              <Image
-                alt={`${year} оны Biology шалгалтын эх PDF-ийн ${pdfPageNumber}-р хуудас`}
-                className="mx-auto h-auto w-full max-w-180 bg-white shadow-[0_2px_12px_rgba(45,63,82,0.08)]"
-                height={1754}
-                loading={index === 0 ? "eager" : "lazy"}
-                sizes="(max-width: 768px) 100vw, 720px"
-                src={`${imageBaseUrl}${year}/${sessionId}/page-${pageLabel}.jpg`}
-                unoptimized
-                width={1240}
-              />
+            <MockExamMaterialCard
+              imageAlt={`${year} оны Biology шалгалтын эх PDF-ийн ${pdfPageNumber}-р хуудас`}
+              imageLoading={index === 0 ? "eager" : "lazy"}
+              imageSrc={`${imageBaseUrl}${year}/${sessionId}/page-${pageLabel}.jpg`}
+              pageCount={pages.length}
+              pageIndex={index}
+              title={formatQuestionRange(questionNumbers)}
+            >
               <BiologyAnswerEntry questionNumbers={questionNumbers} />
-            </article>
+            </MockExamMaterialCard>
           </li>
         );
       })}

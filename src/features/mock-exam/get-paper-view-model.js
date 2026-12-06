@@ -134,7 +134,7 @@ export default async function getPaperViewModel(params, searchParams) {
     section = createPaperSection({
       type: "chemistry",
       title: `Chemistry · ${paperQuestionCount} асуулт`,
-      description: "Эх PDF хуудсыг бүтнээр нь харуулж, тухайн хуудсын асуултын хариултыг доор бөглөнө.",
+      description: "A4 эх хуудсыг тусдаа картаар харуулж, асуултын хариултыг доор бөглөнө.",
       sourcePageUrl: chemistryMaterial?.sourcePageUrl,
       imageBaseUrl: getChemistryQuestionPagesBaseUrl(),
     });
@@ -142,7 +142,7 @@ export default async function getPaperViewModel(params, searchParams) {
     section = createPaperSection({
       type: "biology",
       title: `Biology · ${biologyQuestionCount} асуулт`,
-      description: "Эх PDF хуудсыг бүтнээр нь харуулж, тухайн хуудсын асуултын хариултыг доор бөглөнө.",
+      description: "A4 эх хуудсыг тусдаа картаар харуулж, асуултын хариултыг доор бөглөнө.",
       sourcePageUrl: biologyMaterial?.sourcePageUrl,
       imageBaseUrl: getBiologyQuestionPagesBaseUrl(),
     });
@@ -150,7 +150,7 @@ export default async function getPaperViewModel(params, searchParams) {
     section = createPaperSection({
       type: "general-subject",
       title: `Japan and the World · ${generalSubjectMaterial.questionCount} асуулт`,
-      description: "Эх PDF-ийн A4 хуудсуудыг бүтнээр нь харуулж, тухайн хуудсын хариултыг доор бөглөнө.",
+      description: "A4 эх хуудсыг тусдаа картаар харуулж, асуултын хариултыг доор бөглөнө.",
       sourcePageUrl: generalSubjectMaterial.sourcePageUrl,
       imageBaseUrl: getGeneralSubjectQuestionPagesBaseUrl(),
       questionCount: generalSubjectMaterial.questionCount,
