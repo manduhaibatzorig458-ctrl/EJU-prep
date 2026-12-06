@@ -105,4 +105,40 @@ set pdf_page_number = excluded.pdf_page_number,
     correct_option_number = null,
     updated_at = now();
 
+with physics_answer_seed(question_number, correct_option_number) as (
+  values
+  (1, 4),
+  (2, 5),
+  (3, 4),
+  (4, 4),
+  (5, 5),
+  (6, 4),
+  (7, 3),
+  (8, 3),
+  (9, 1),
+  (10, 3),
+  (11, 5),
+  (12, 5),
+  (13, 2),
+  (14, 4),
+  (15, 6),
+  (16, 3),
+  (17, 2),
+  (18, 5),
+  (19, 4)
+)
+insert into public.questions (section_id, question_number, correct_option_number)
+select sections.id, physics_answer_seed.question_number, physics_answer_seed.correct_option_number
+from physics_answer_seed
+join public.mock_exams exams
+  on exams.subject_code = 'physics'
+  and exams.course_code = 'standard'
+  and exams.exam_year = 2011
+join public.mock_exam_sections sections
+  on sections.exam_id = exams.id
+  and sections.section_code = 'session_1'
+on conflict (section_id, question_number) do update
+set correct_option_number = excluded.correct_option_number,
+    updated_at = now();
+
 commit;
