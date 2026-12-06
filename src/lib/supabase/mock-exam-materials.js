@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { getMathematicsAnswerLabels } from "./mock-exam-answer-labels";
 import { getSupabaseServerConfig } from "./server";
 
 const examRowsSchema = z.array(
@@ -8,6 +9,7 @@ const examRowsSchema = z.array(
 
 const sectionRowsSchema = z.array(
   z.object({
+    id: z.string().uuid(),
     source_url: z.string().url(),
     source_page_url: z.string().url(),
     language_code: z.literal("en"),
@@ -176,9 +178,18 @@ async function getMathematicsPaperData(courseCode, subjectPath, materialRequest)
     );
     if (!paper) return null;
 
+    const answerLabels = await getMathematicsAnswerLabels({
+      sectionId: material.sectionId,
+      courseCode,
+    });
+    const questionGroups = paper.questionGroups.map((questionGroup, index) => ({
+      ...questionGroup,
+      answerLetters: answerLabels?.[index] || questionGroup.answerLetters,
+    }));
+
     return {
       ...material,
-      questionGroups: paper.questionGroups,
+      questionGroups,
     };
   } catch {
     return null;
@@ -211,7 +222,7 @@ async function getPaperMaterial(subjectCode, courseCode, materialRequest) {
     if (!examId) return null;
 
     const sectionsUrl = new URL("/rest/v1/mock_exam_sections", config.supabaseUrl);
-    sectionsUrl.searchParams.set("select", "source_url,source_page_url,language_code");
+    sectionsUrl.searchParams.set("select", "id,source_url,source_page_url,language_code");
     sectionsUrl.searchParams.set("exam_id", `eq.${examId}`);
     sectionsUrl.searchParams.set("section_code", `eq.${requestResult.data.sectionCode}`);
     sectionsUrl.searchParams.set("language_code", "eq.en");
@@ -230,6 +241,7 @@ async function getPaperMaterial(subjectCode, courseCode, materialRequest) {
     }
 
     return {
+      sectionId: section.id,
       sourceUrl: section.source_url,
       sourcePageUrl: section.source_page_url,
     };
