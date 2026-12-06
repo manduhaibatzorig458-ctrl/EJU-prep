@@ -141,4 +141,41 @@ on conflict (section_id, question_number) do update
 set correct_option_number = excluded.correct_option_number,
     updated_at = now();
 
+with chemistry_answer_seed(question_number, correct_option_number) as (
+  values
+  (1, 2),
+  (2, 4),
+  (3, 6),
+  (4, 4),
+  (5, 3),
+  (6, 3),
+  (7, 4),
+  (8, 4),
+  (9, 5),
+  (10, 3),
+  (11, 4),
+  (12, 5),
+  (13, 6),
+  (14, 6),
+  (15, 1),
+  (16, 7),
+  (17, 2),
+  (18, 2),
+  (19, 2),
+  (20, 1)
+)
+insert into public.questions (section_id, question_number, correct_option_number)
+select sections.id, chemistry_answer_seed.question_number, chemistry_answer_seed.correct_option_number
+from chemistry_answer_seed
+join public.mock_exams exams
+  on exams.subject_code = 'chemistry'
+  and exams.course_code = 'standard'
+  and exams.exam_year = 2011
+join public.mock_exam_sections sections
+  on sections.exam_id = exams.id
+  and sections.section_code = 'session_1'
+on conflict (section_id, question_number) do update
+set correct_option_number = excluded.correct_option_number,
+    updated_at = now();
+
 commit;
