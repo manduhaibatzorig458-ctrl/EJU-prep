@@ -3,6 +3,7 @@ import {
   check,
   index,
   integer,
+  jsonb,
   pgTable,
   text,
   timestamp,
@@ -135,6 +136,29 @@ export const questionOptions = pgTable(
     numberCheck: check(
       "question_options_number_check",
       sql`${table.optionNumber} > 0`,
+    ),
+  }),
+);
+
+export const mockExamAnswerKeys = pgTable(
+  "mock_exam_answer_keys",
+  {
+    sectionId: uuid("section_id")
+      .primaryKey()
+      .references(() => mockExamSections.id, { onDelete: "cascade" }),
+    answerKey: jsonb("answer_key").notNull(),
+    answerSourceUrl: text("answer_source_url").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    answerKeyObjectCheck: check(
+      "mock_exam_answer_keys_object_check",
+      sql`jsonb_typeof(${table.answerKey}) = 'object'`,
+    ),
+    answerSourceUrlCheck: check(
+      "mock_exam_answer_keys_source_url_check",
+      sql`length(trim(${table.answerSourceUrl})) > 0`,
     ),
   }),
 );
