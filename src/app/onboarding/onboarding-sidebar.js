@@ -7,7 +7,7 @@ import EjuBrand from "../../components/layout/eju-brand";
 import {
   Award,
   BookOpen,
-  BookX,
+  ChartNoAxesCombined,
   ClipboardCheck,
   FileQuestion,
   House,
@@ -23,7 +23,7 @@ const navigationGroups = [
     { label: "Dashboard", Icon: LayoutDashboard },
     { label: "EJU бэлтгэл", Icon: BookOpen, href: "/onboarding" },
     { label: "Mock Exam", Icon: ClipboardCheck, href: "/mock-exam" },
-    { label: "Wrong Answer Book", Icon: BookX },
+    { label: "My Progress", Icon: ChartNoAxesCombined },
     { label: "Spaced Repetition", Icon: RefreshCw },
     { label: "Quiz", Icon: FileQuestion },
   ],
