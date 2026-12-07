@@ -4,7 +4,7 @@ import { Pencil } from "lucide-react";
 import { useMockExamGrading } from "../../../../features/mock-exam/mock-exam-grading";
 
 export default function MathematicsAnswerEntry({ questionNumber, answerLetters, groupIndex }) {
-  const { answers, resultsById, setAnswer } = useMockExamGrading();
+  const { answers, isInputDisabled, resultsById, setAnswer } = useMockExamGrading();
   if (answerLetters.length === 0) return null;
 
   return (
@@ -22,6 +22,7 @@ export default function MathematicsAnswerEntry({ questionNumber, answerLetters, 
           <MathAnswerInput
             answerLetter={answerLetter}
             groupIndex={groupIndex}
+            isInputDisabled={isInputDisabled}
             key={answerLetter}
             resultsById={resultsById}
             setAnswer={setAnswer}
@@ -33,7 +34,7 @@ export default function MathematicsAnswerEntry({ questionNumber, answerLetters, 
   );
 }
 
-function MathAnswerInput({ answerLetter, groupIndex, resultsById, setAnswer, value }) {
+function MathAnswerInput({ answerLetter, groupIndex, isInputDisabled, resultsById, setAnswer, value }) {
   const answerId = `math-${groupIndex}-${answerLetter}`;
   const feedback = resultsById.get(answerId);
   const feedbackClass = feedback
@@ -50,6 +51,7 @@ function MathAnswerInput({ answerLetter, groupIndex, resultsById, setAnswer, val
         aria-invalid={feedback ? !feedback.isCorrect : undefined}
         autoComplete="off"
         className={`h-10 w-full rounded-lg border text-center text-sm font-medium text-[#273243] outline-none transition focus:border-[#5b91c9] focus:ring-2 focus:ring-[#5b91c9]/20 ${feedbackClass}`}
+        disabled={isInputDisabled}
         inputMode="text"
         maxLength={1}
         onChange={(event) => {

@@ -3,7 +3,7 @@
 import { useMockExamGrading } from "../../../../features/mock-exam/mock-exam-grading";
 
 export default function MockExamChoiceSelector({ answerId, questionNumber, options, className = "" }) {
-  const { answers, resultsById, setAnswer } = useMockExamGrading();
+  const { answers, isInputDisabled, resultsById, setAnswer } = useMockExamGrading();
   const selectedAnswer = answers[answerId] || "";
   const feedback = resultsById.get(answerId);
 
@@ -27,7 +27,8 @@ export default function MockExamChoiceSelector({ answerId, questionNumber, optio
             <button
               aria-label={`${questionNumber}-р асуулт, ${option}-р сонголт${isCorrectAnswer ? ", зөв хариулт" : ""}`}
               aria-pressed={isSelected}
-              className={`grid size-11 place-items-center rounded-full border text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] ${feedbackClass}`}
+              className={`grid size-11 place-items-center rounded-full border text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] disabled:cursor-not-allowed ${feedbackClass}`}
+              disabled={isInputDisabled}
               key={optionValue}
               onClick={() => setAnswer(answerId, optionValue)}
               type="button"
