@@ -42,12 +42,6 @@ export default function MockExamPaperContent({ paperModel }) {
       </header>
 
       {paperModel.section ? (
-        <div className="sticky top-0 z-20 -mx-4 mt-4 bg-(--japanese-paper)/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-          <MockExamTimer examKey={createExamKey(paperModel)} />
-        </div>
-      ) : null}
-
-      {paperModel.section ? (
         <MockExamGrading
           key={createExamKey(paperModel)}
           exam={{
@@ -57,11 +51,16 @@ export default function MockExamPaperContent({ paperModel }) {
             sectionCode: paperModel.paperId.replace("-", "_"),
           }}
         >
-          <MockExamPaperSection
-            section={paperModel.section}
-            sessionId={paperModel.paperId}
-            year={paperModel.year}
-          />
+          <>
+            <div className="sticky top-0 z-20 -mx-4 mt-4 bg-(--japanese-paper)/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+              <MockExamTimer examKey={createExamKey(paperModel)} />
+            </div>
+            <MockExamPaperSection
+              section={paperModel.section}
+              sessionId={paperModel.paperId}
+              year={paperModel.year}
+            />
+          </>
         </MockExamGrading>
       ) : (
         <MockExamPaperSection

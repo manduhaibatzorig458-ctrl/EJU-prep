@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Timer } from "lucide-react";
+import { useMockExamGrading } from "../../../../features/mock-exam/mock-exam-grading";
 
 const EXAM_DURATION_SECONDS = 80 * 60;
 
@@ -26,20 +27,75 @@ function getEndTime(storageKey) {
 }
 
 export default function MockExamTimer({ examKey }) {
+  const { isExamSubmitted } = useMockExamGrading();
   const [remainingSeconds, setRemainingSeconds] = useState(EXAM_DURATION_SECONDS);
+  const [isStopped, setIsStopped] = useState(false);
+  const remainingSecondsRef = useRef(EXAM_DURATION_SECONDS);
 
   useEffect(() => {
-    const endTime = getEndTime(`eju-prep:mock-exam-end:${examKey}`);
+    const endTimeKey = `eju-prep:mock-exam-end:${examKey}`;
+    const stoppedKey = `eju-prep:mock-exam-stopped:${examKey}`;
+    const remainingKey = `eju-prep:mock-exam-remaining:${examKey}`;
+
+    function displayRemainingTime(seconds) {
+      remainingSecondsRef.current = seconds;
+      setRemainingSeconds(seconds);
+    }
+
+    function getCurrentRemainingTime() {
+      try {
+        const endTime = Number(window.sessionStorage.getItem(endTimeKey));
+        if (!Number.isFinite(endTime) || endTime <= 0) return EXAM_DURATION_SECONDS;
+        return Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      } catch {
+        return remainingSecondsRef.current;
+      }
+    }
+
+    function stopTimer() {
+      const frozenTime = getCurrentRemainingTime();
+      displayRemainingTime(frozenTime);
+      setIsStopped(true);
+      try {
+        window.sessionStorage.setItem(remainingKey, String(frozenTime));
+        window.sessionStorage.setItem(stoppedKey, "true");
+      } catch {
+        return;
+      }
+    }
+
+    if (isExamSubmitted) {
+      stopTimer();
+      return undefined;
+    }
+
+    function restoreStoppedTimer() {
+      const savedRemainingTime = Number(window.sessionStorage.getItem(remainingKey));
+      const remainingTime = Number.isFinite(savedRemainingTime) && savedRemainingTime >= 0
+        ? savedRemainingTime
+        : getCurrentRemainingTime();
+      displayRemainingTime(remainingTime);
+      setIsStopped(true);
+    }
+
+    try {
+      if (window.sessionStorage.getItem(stoppedKey) === "true") {
+        restoreStoppedTimer();
+        return undefined;
+      }
+    } catch {}
+
+    const endTime = getEndTime(endTimeKey);
 
     function updateRemainingTime() {
-      setRemainingSeconds(Math.max(0, Math.ceil((endTime - Date.now()) / 1000)));
+      displayRemainingTime(Math.max(0, Math.ceil((endTime - Date.now()) / 1000)));
     }
 
     updateRemainingTime();
     const intervalId = window.setInterval(updateRemainingTime, 1000);
 
     return () => window.clearInterval(intervalId);
-  }, [examKey]);
+  }, [examKey, isExamSubmitted]);
 
   const isExpired = remainingSeconds === 0;
   const isAlmostOver = remainingSeconds <= 5 * 60;
@@ -54,7 +110,7 @@ export default function MockExamTimer({ examKey }) {
       <div className="flex min-w-0 items-center gap-2.5">
         <Timer className="size-5 shrink-0" aria-hidden="true" />
         <span className="truncate text-sm font-semibold">
-          {isExpired ? "Хугацаа дууслаа" : "Үлдсэн хугацаа"}
+          {isExpired ? "Хугацаа дууслаа" : isStopped ? "Шалгалт дууссан" : "Үлдсэн хугацаа"}
         </span>
       </div>
       <output

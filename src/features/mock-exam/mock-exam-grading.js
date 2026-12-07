@@ -17,6 +17,7 @@ export default function MockExamGrading({ exam, children }) {
   const [grade, setGrade] = useState(null);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isExamSubmitted, setIsExamSubmitted] = useState(false);
 
   const setAnswer = useCallback((answerId, answer) => {
     setAnswers((currentAnswers) => {
@@ -36,13 +37,14 @@ export default function MockExamGrading({ exam, children }) {
     [grade],
   );
   const contextValue = useMemo(
-    () => ({ answers, resultsById, setAnswer }),
-    [answers, resultsById, setAnswer],
+    () => ({ answers, isExamSubmitted, resultsById, setAnswer }),
+    [answers, isExamSubmitted, resultsById, setAnswer],
   );
 
   async function checkAnswers() {
     if (Object.keys(answers).length === 0 || isSubmitting) return;
 
+    setIsExamSubmitted(true);
     setIsSubmitting(true);
     setError("");
     try {
@@ -83,7 +85,7 @@ export default function MockExamGrading({ exam, children }) {
           Шалгалтын дүн
         </h2>
         <p className="mb-0 mt-2 text-sm text-[#6d7887]">
-          Бөглөсөн хариулт: {answeredCount}. Хариулаагүй асуултыг буруу гэж тооцно.
+          Бөглөсөн хариулт: {answeredCount}. Хариулаагүйг буруу гэж тооцно. Шалгахад таймер зогсоно.
         </p>
         <button
           className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#355b90] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#294a78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55"
@@ -96,7 +98,7 @@ export default function MockExamGrading({ exam, children }) {
           ) : (
             <Check className="size-4" aria-hidden="true" />
           )}
-          {isSubmitting ? "Шалгаж байна…" : "Хариултаа шалгаж оноо харах"}
+          {isSubmitting ? "Шалгаж байна…" : "Шалгалтаа дуусгаж оноо харах"}
         </button>
 
         {error ? (
