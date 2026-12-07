@@ -1,6 +1,16 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import MockExamPaperSection from "./mock-exam-paper-section";
+import MockExamTimer from "./mock-exam-timer";
+
+function createExamKey(paperModel) {
+  return [
+    paperModel.subjectId,
+    paperModel.courseLabel || "standard",
+    paperModel.year,
+    paperModel.paperId,
+  ].join(":");
+}
 
 export default function MockExamPaperContent({ paperModel }) {
   return (
@@ -29,6 +39,12 @@ export default function MockExamPaperContent({ paperModel }) {
           {paperModel.paperLabel}
         </p>
       </header>
+
+      {paperModel.section ? (
+        <div className="sticky top-0 z-20 -mx-4 mt-4 bg-(--japanese-paper)/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+          <MockExamTimer examKey={createExamKey(paperModel)} />
+        </div>
+      ) : null}
 
       <MockExamPaperSection
         section={paperModel.section}
