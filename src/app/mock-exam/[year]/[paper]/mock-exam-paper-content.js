@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import MockExamGrading from "../../../../features/mock-exam/mock-exam-grading";
 import MockExamPaperSection from "./mock-exam-paper-section";
 import MockExamTimer from "./mock-exam-timer";
 
@@ -46,11 +47,29 @@ export default function MockExamPaperContent({ paperModel }) {
         </div>
       ) : null}
 
-      <MockExamPaperSection
-        section={paperModel.section}
-        sessionId={paperModel.paperId}
-        year={paperModel.year}
-      />
+      {paperModel.section ? (
+        <MockExamGrading
+          key={createExamKey(paperModel)}
+          exam={{
+            subjectId: paperModel.subjectId,
+            courseCode: paperModel.courseCode,
+            examYear: paperModel.year,
+            sectionCode: paperModel.paperId.replace("-", "_"),
+          }}
+        >
+          <MockExamPaperSection
+            section={paperModel.section}
+            sessionId={paperModel.paperId}
+            year={paperModel.year}
+          />
+        </MockExamGrading>
+      ) : (
+        <MockExamPaperSection
+          section={paperModel.section}
+          sessionId={paperModel.paperId}
+          year={paperModel.year}
+        />
+      )}
     </div>
   );
 }

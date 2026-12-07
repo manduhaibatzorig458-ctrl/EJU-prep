@@ -175,6 +175,7 @@ export default async function getPaperViewModel(params, searchParams) {
     paperId,
     paperLabel: paper.label,
     subjectId,
+    courseCode: subjectId === "mathematics" ? courseId : "standard",
     subjectLabel: subjectLabels[subjectId],
     courseLabel,
     contentWidthClass: section?.type === "mathematics" ? "max-w-[1560px]" : "max-w-230",

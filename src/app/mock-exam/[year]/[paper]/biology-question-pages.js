@@ -13,10 +13,20 @@ export default function BiologyQuestionPages({ imageBaseUrl, year, sessionId }) 
     );
   }
 
+  const lastPageByQuestionNumber = new Map();
+  pages.forEach(({ questionNumbers }, pageIndex) => {
+    questionNumbers.forEach((questionNumber) => {
+      lastPageByQuestionNumber.set(questionNumber, pageIndex);
+    });
+  });
+
   return (
     <ol aria-label={`${year} оны Biology шалгалтын асуултын хуудсууд`} className="m-0 mt-6 list-none space-y-7 p-0 sm:space-y-9">
       {pages.map(({ pdfPageNumber, questionNumbers }, index) => {
         const pageLabel = String(pdfPageNumber).padStart(3, "0");
+        const answerQuestionNumbers = questionNumbers.filter(
+          (questionNumber) => lastPageByQuestionNumber.get(questionNumber) === index,
+        );
 
         return (
           <li key={pdfPageNumber}>
@@ -28,7 +38,7 @@ export default function BiologyQuestionPages({ imageBaseUrl, year, sessionId }) 
               pageIndex={index}
               title={formatQuestionRange(questionNumbers)}
             >
-              <BiologyAnswerEntry questionNumbers={questionNumbers} />
+              <BiologyAnswerEntry questionNumbers={answerQuestionNumbers} />
             </MockExamMaterialCard>
           </li>
         );

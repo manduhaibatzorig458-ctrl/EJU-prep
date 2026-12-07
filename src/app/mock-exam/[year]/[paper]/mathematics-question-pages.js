@@ -57,6 +57,7 @@ export default function MathematicsQuestionPages({
               </figure>
               <MathematicsAnswerEntry
                 answerLetters={answerLetters}
+                groupIndex={questionIndex}
                 questionNumber={questionNumber}
               />
             </article>
