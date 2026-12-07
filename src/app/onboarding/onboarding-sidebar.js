@@ -23,7 +23,7 @@ const navigationGroups = [
     { label: "Dashboard", Icon: LayoutDashboard },
     { label: "EJU бэлтгэл", Icon: BookOpen, href: "/onboarding" },
     { label: "Mock Exam", Icon: ClipboardCheck, href: "/mock-exam" },
-    { label: "My Progress", Icon: ChartNoAxesCombined, href: "/my-progress" },
+    { label: "My Progress", Icon: ChartNoAxesCombined },
     { label: "Spaced Repetition", Icon: RefreshCw },
     { label: "Quiz", Icon: FileQuestion },
   ],
