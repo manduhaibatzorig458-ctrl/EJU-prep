@@ -90,9 +90,16 @@ export default function MockExamPaperSection({ section, sessionId, year }) {
     );
   }
 
+  const shouldShowSectionSummary = ![
+    "mathematics",
+    "physics",
+    "biology",
+    "chemistry",
+  ].includes(section.type);
+
   return (
     <>
-      {section.type !== "mathematics" ? (
+      {shouldShowSectionSummary ? (
         <section className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e8eb] bg-white p-4 sm:p-5">
           <div className="flex items-center gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e9eef6] text-[#355b90]">
