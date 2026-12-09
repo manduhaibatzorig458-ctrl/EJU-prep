@@ -95,6 +95,7 @@ export default function MockExamPaperSection({ section, sessionId, year }) {
     "physics",
     "biology",
     "chemistry",
+    "general-subject",
   ].includes(section.type);
 
   return (
