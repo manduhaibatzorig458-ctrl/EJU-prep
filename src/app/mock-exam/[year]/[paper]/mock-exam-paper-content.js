@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import MockExamGrading from "../../../../features/mock-exam/mock-exam-grading";
+import MockExamStartGate from "./mock-exam-start-gate";
 import MockExamPaperSection from "./mock-exam-paper-section";
 import MockExamTimer from "./mock-exam-timer";
 
@@ -42,26 +43,26 @@ export default function MockExamPaperContent({ paperModel }) {
       </header>
 
       {paperModel.section ? (
-        <MockExamGrading
-          key={createExamKey(paperModel)}
-          exam={{
-            subjectId: paperModel.subjectId,
-            courseCode: paperModel.courseCode,
-            examYear: paperModel.year,
-            sectionCode: paperModel.paperId.replace("-", "_"),
-          }}
-        >
-          <>
-            <div className="sticky top-0 z-20 -mx-4 mt-4 bg-(--japanese-paper)/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <MockExamStartGate>
+          <MockExamGrading
+            key={createExamKey(paperModel)}
+            exam={{
+              subjectId: paperModel.subjectId,
+              courseCode: paperModel.courseCode,
+              examYear: paperModel.year,
+              sectionCode: paperModel.paperId.replace("-", "_"),
+            }}
+          >
+            <>
               <MockExamTimer examKey={createExamKey(paperModel)} />
-            </div>
-            <MockExamPaperSection
-              section={paperModel.section}
-              sessionId={paperModel.paperId}
-              year={paperModel.year}
-            />
-          </>
-        </MockExamGrading>
+              <MockExamPaperSection
+                section={paperModel.section}
+                sessionId={paperModel.paperId}
+                year={paperModel.year}
+              />
+            </>
+          </MockExamGrading>
+        </MockExamStartGate>
       ) : (
         <MockExamPaperSection
           section={paperModel.section}

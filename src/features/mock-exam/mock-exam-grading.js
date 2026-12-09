@@ -90,7 +90,7 @@ export default function MockExamGrading({ exam, children }) {
         <p className="mb-0 mt-2 text-sm text-[#6d7887]">
           {grade
             ? "Дүн гарсан тул бөглөсөн хариултуудыг түгжлээ."
-            : `Бөглөсөн хариулт: ${answeredCount}. Хариулаагүйг буруу гэж тооцно. Шалгахад таймер зогсоно.`}
+            : `Бөглөсөн хариулт: ${answeredCount}. Хариулаагүйг буруу гэж тооцно. Оноо шалгахад хариултууд түгжинэ.`}
         </p>
         <button
           className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#355b90] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#294a78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55"

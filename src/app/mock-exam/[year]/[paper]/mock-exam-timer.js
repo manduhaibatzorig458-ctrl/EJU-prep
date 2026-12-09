@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Timer } from "lucide-react";
 import { useMockExamGrading } from "../../../../features/mock-exam/mock-exam-grading";
+import { useIsTimedMockExam } from "./mock-exam-start-gate";
 
 const EXAM_DURATION_SECONDS = 80 * 60;
 
@@ -28,6 +29,7 @@ function getEndTime(storageKey) {
 
 export default function MockExamTimer({ examKey }) {
   const { isExamSubmitted } = useMockExamGrading();
+  const isTimedMockExam = useIsTimedMockExam();
   const [remainingSeconds, setRemainingSeconds] = useState(EXAM_DURATION_SECONDS);
   const [isStopped, setIsStopped] = useState(false);
   const remainingSecondsRef = useRef(EXAM_DURATION_SECONDS);
@@ -64,6 +66,8 @@ export default function MockExamTimer({ examKey }) {
       }
     }
 
+    if (!isTimedMockExam) return undefined;
+
     if (isExamSubmitted) {
       stopTimer();
       return undefined;
@@ -95,7 +99,9 @@ export default function MockExamTimer({ examKey }) {
     const intervalId = window.setInterval(updateRemainingTime, 1000);
 
     return () => window.clearInterval(intervalId);
-  }, [examKey, isExamSubmitted]);
+  }, [examKey, isExamSubmitted, isTimedMockExam]);
+
+  if (!isTimedMockExam) return null;
 
   const isExpired = remainingSeconds === 0;
   const isAlmostOver = remainingSeconds <= 5 * 60;
@@ -106,20 +112,22 @@ export default function MockExamTimer({ examKey }) {
       : "border-[#dbe5ef] bg-white text-[#273243]";
 
   return (
-    <div className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 shadow-sm ${colorClasses}`}>
-      <div className="flex min-w-0 items-center gap-2.5">
-        <Timer className="size-5 shrink-0" aria-hidden="true" />
-        <span className="truncate text-sm font-semibold">
-          {isExpired ? "Хугацаа дууслаа" : isStopped ? "Шалгалт дууссан" : "Үлдсэн хугацаа"}
-        </span>
+    <div className="sticky top-0 z-20 -mx-4 mt-4 bg-(--japanese-paper)/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 shadow-sm ${colorClasses}`}>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Timer className="size-5 shrink-0" aria-hidden="true" />
+          <span className="truncate text-sm font-semibold">
+            {isExpired ? "Хугацаа дууслаа" : isStopped ? "Шалгалт дууссан" : "Үлдсэн хугацаа"}
+          </span>
+        </div>
+        <output
+          aria-label={isExpired ? "Шалгалтын хугацаа дууссан" : "Шалгалтад үлдсэн хугацаа"}
+          className="shrink-0 font-mono text-xl font-bold tabular-nums sm:text-2xl"
+          role="timer"
+        >
+          {formatTime(remainingSeconds)}
+        </output>
       </div>
-      <output
-        aria-label={isExpired ? "Шалгалтын хугацаа дууссан" : "Шалгалтад үлдсэн хугацаа"}
-        className="shrink-0 font-mono text-xl font-bold tabular-nums sm:text-2xl"
-        role="timer"
-      >
-        {formatTime(remainingSeconds)}
-      </output>
     </div>
   );
 }
