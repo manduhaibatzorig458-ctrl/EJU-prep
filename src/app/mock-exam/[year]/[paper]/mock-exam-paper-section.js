@@ -92,22 +92,24 @@ export default function MockExamPaperSection({ section, sessionId, year }) {
 
   return (
     <>
-      <section className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e8eb] bg-white p-4 sm:p-5">
-        <div className="flex items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e9eef6] text-[#355b90]">
-            <FileText className="size-5" aria-hidden="true" />
-          </span>
-          <div>
-            <h2 className="m-0 text-base font-semibold text-[#273243] sm:text-lg">
-              {section.title}
-            </h2>
-            <p className="mb-0 mt-1 text-xs text-[#6d7887] sm:text-sm">
-              {section.description}
-            </p>
+      {section.type !== "mathematics" ? (
+        <section className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e5e8eb] bg-white p-4 sm:p-5">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e9eef6] text-[#355b90]">
+              <FileText className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="m-0 text-base font-semibold text-[#273243] sm:text-lg">
+                {section.title}
+              </h2>
+              <p className="mb-0 mt-1 text-xs text-[#6d7887] sm:text-sm">
+                {section.description}
+              </p>
+            </div>
           </div>
-        </div>
-        <PaperSourceLink sourcePageUrl={section.sourcePageUrl} />
-      </section>
+          <PaperSourceLink sourcePageUrl={section.sourcePageUrl} />
+        </section>
+      ) : null}
       <PaperQuestionPages section={section} sessionId={sessionId} year={year} />
     </>
   );
