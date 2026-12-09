@@ -39,41 +39,72 @@ export default function MockExamGrading({ exam, children }) {
     () => new Map((grade?.answers || []).map((answer) => [answer.answerId, answer])),
     [grade],
   );
-  const contextValue = useMemo(
-    () => ({ answers, isExamSubmitted, isInputDisabled, resultsById, setAnswer }),
-    [answers, isExamSubmitted, isInputDisabled, resultsById, setAnswer],
-  );
-
-  async function checkAnswers() {
-    if (Object.keys(answers).length === 0 || isSubmitting) return;
-
+  const submitExam = useCallback(async ({ allowEmpty = false } = {}) => {
+    if ((!allowEmpty && Object.keys(answers).length === 0) || isSubmitting || grade) return;
     setIsExamSubmitted(true);
     setIsSubmitting(true);
     setError("");
     try {
-      const response = await fetch("/api/mock-exams/grade", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...exam, answers }),
-      });
-      const responseBody = await response.json();
-      if (!response.ok) {
-        setError(typeof responseBody?.error === "string" ? responseBody.error : "Оноог шалгаж чадсангүй.");
-        return;
-      }
+      const examSubmissions = Array.isArray(exam) ? exam : [{ ...exam, answerPrefix: "" }];
+      const subjectGrades = await Promise.all(examSubmissions.map(async (submission) => {
+        const { answerPrefix = "", subjectLabel, ...examDetails } = submission;
+        const subjectAnswers = Object.fromEntries(
+          Object.entries(answers)
+            .filter(([answerId]) => answerId.startsWith(answerPrefix))
+            .map(([answerId, answer]) => [answerId.slice(answerPrefix.length), answer]),
+        );
+        const response = await fetch("/api/mock-exams/grade", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...examDetails, answers: subjectAnswers }),
+        });
+        const responseBody = await response.json();
+        if (!response.ok) {
+          throw new Error(
+            typeof responseBody?.error === "string"
+              ? responseBody.error
+              : "Оноог шалгаж чадсангүй.",
+          );
+        }
 
-      const gradeResult = mockExamGradeResultSchema.safeParse(responseBody);
-      if (!gradeResult.success) {
-        setError("Онооны хариуны мэдээллийг уншиж чадсангүй.");
-        return;
-      }
-      setGrade(gradeResult.data);
-    } catch {
-      setError("Холболт амжилтгүй боллоо. Дахин оролдоно уу.");
+        const gradeResult = mockExamGradeResultSchema.safeParse(responseBody);
+        if (!gradeResult.success) throw new Error("Онооны хариуны мэдээллийг уншиж чадсангүй.");
+
+        return { ...gradeResult.data, answerPrefix, subjectLabel };
+      }));
+
+      const correctCount = subjectGrades.reduce((total, result) => total + result.correctCount, 0);
+      const totalCount = subjectGrades.reduce((total, result) => total + result.totalCount, 0);
+      setGrade({
+        correctCount,
+        totalCount,
+        percentage: Math.round((correctCount / totalCount) * 100),
+        answers: subjectGrades.flatMap(({ answers: subjectAnswers, answerPrefix }) =>
+          subjectAnswers.map((answer) => ({ ...answer, answerId: `${answerPrefix}${answer.answerId}` })),
+        ),
+        subjectGrades: subjectGrades.map(({ correctCount: subjectCorrectCount, totalCount: subjectTotalCount, percentage, subjectLabel }) => ({
+          correctCount: subjectCorrectCount,
+          totalCount: subjectTotalCount,
+          percentage,
+          subjectLabel,
+        })),
+      });
+    } catch (submissionError) {
+      setError(
+        submissionError instanceof Error
+          ? submissionError.message
+          : "Холболт амжилтгүй боллоо. Дахин оролдоно уу.",
+      );
     } finally {
       setIsSubmitting(false);
     }
-  }
+  }, [answers, exam, grade, isSubmitting]);
+
+  const checkAnswers = useCallback(() => submitExam(), [submitExam]);
+  const contextValue = useMemo(
+    () => ({ answers, isExamSubmitted, isInputDisabled, resultsById, setAnswer, submitExam }),
+    [answers, isExamSubmitted, isInputDisabled, resultsById, setAnswer, submitExam],
+  );
 
   const answeredCount = Object.keys(answers).length;
 
@@ -121,6 +152,16 @@ export default function MockExamGrading({ exam, children }) {
             <p className="m-0 text-lg font-bold">
               {grade.correctCount} / {grade.totalCount} зөв · {grade.percentage}%
             </p>
+            {grade.subjectGrades?.length > 1 ? (
+              <ul className="m-0 mt-3 grid list-none gap-2 border-t border-[#d8e9dc] p-0 pt-3 sm:grid-cols-2">
+                {grade.subjectGrades.map((subjectGrade) => (
+                  <li className="flex items-center justify-between gap-3 text-sm" key={subjectGrade.subjectLabel}>
+                    <span>{subjectGrade.subjectLabel}</span>
+                    <strong>{subjectGrade.correctCount}/{subjectGrade.totalCount} · {subjectGrade.percentage}%</strong>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             <p className="mb-0 mt-1 text-sm">
               Зөв хариултыг асуулт бүрийн доор ногооноор тэмдэглэлээ.
             </p>

@@ -72,8 +72,16 @@ function createPaperSection({
 }
 
 export default async function getPaperViewModel(params, searchParams) {
-  const { year, paper: paperId } = await params;
-  const { course, subject } = await searchParams;
+  const routeParams = await params;
+  const searchParameters = await searchParams;
+  if (searchParameters.science !== undefined) {
+    const scienceSubjects = parseScienceSubjectPair(searchParameters.science);
+    if (!scienceSubjects) return null;
+    return getSciencePaperViewModel(routeParams, scienceSubjects);
+  }
+
+  const { year, paper: paperId } = routeParams;
+  const { course, subject } = searchParameters;
   const subjectId = getSubjectId(subject);
   const courseId = course === "course1" ? "course1" : "course2";
   const courseLabel = courseId === "course1" ? "Course 1" : "Course 2";
@@ -186,5 +194,56 @@ export default async function getPaperViewModel(params, searchParams) {
           ? "/mock-exam?course=course1"
           : "/mock-exam",
     section,
+  };
+}
+
+function parseScienceSubjectPair(value) {
+  if (typeof value !== "string") return null;
+
+  const scienceSubjects = value.split(",");
+  const validSubjectIds = new Set(["physics", "chemistry", "biology"]);
+  if (
+    scienceSubjects.length !== 2 ||
+    scienceSubjects[0] === scienceSubjects[1] ||
+    scienceSubjects.some((subjectId) => !validSubjectIds.has(subjectId))
+  ) {
+    return null;
+  }
+
+  return scienceSubjects;
+}
+
+async function getSciencePaperViewModel(routeParams, scienceSubjects) {
+  const subjectModels = await Promise.all(
+    scienceSubjects.map((subjectId) =>
+      getPaperViewModel(Promise.resolve(routeParams), Promise.resolve({ subject: subjectId })),
+    ),
+  );
+  if (subjectModels.some((model) => !model?.section)) return null;
+
+  const subjectLabels = {
+    physics: "Физик",
+    chemistry: "Хими",
+    biology: "Биологи",
+  };
+  const firstSubjectModel = subjectModels[0];
+
+  return {
+    ...firstSubjectModel,
+    subjectId: "science",
+    subjectLabel: "SCIENCE",
+    courseCode: "standard",
+    courseLabel: "",
+    contentWidthClass: "max-w-[1560px]",
+    backHref: "/mock-exam?subject=science",
+    scienceSubjects,
+    section: {
+      type: "science",
+      sections: subjectModels.map((model) => ({
+        subjectId: model.subjectId,
+        subjectLabel: subjectLabels[model.subjectId],
+        section: model.section,
+      })),
+    },
   };
 }

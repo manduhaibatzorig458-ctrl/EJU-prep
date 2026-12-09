@@ -2,7 +2,7 @@ import BiologyAnswerEntry from "./biology-answer-entry";
 import MockExamMaterialCard, { formatQuestionRange } from "./mock-exam-material-card";
 import { getBiologyQuestionPages } from "../../../../features/mock-exam/data/biology-question-data";
 
-export default function BiologyQuestionPages({ imageBaseUrl, year, sessionId }) {
+export default function BiologyQuestionPages({ answerPrefix = "", imageBaseUrl, year, sessionId }) {
   const pages = getBiologyQuestionPages(year, sessionId);
 
   if (!imageBaseUrl || pages.length === 0) {
@@ -38,7 +38,7 @@ export default function BiologyQuestionPages({ imageBaseUrl, year, sessionId }) 
               pageIndex={index}
               title={formatQuestionRange(questionNumbers)}
             >
-              <BiologyAnswerEntry questionNumbers={answerQuestionNumbers} />
+              <BiologyAnswerEntry answerPrefix={answerPrefix} questionNumbers={answerQuestionNumbers} />
             </MockExamMaterialCard>
           </li>
         );

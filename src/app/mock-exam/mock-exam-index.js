@@ -4,8 +4,16 @@ import { useState } from "react";
 import { BookOpenCheck } from "lucide-react";
 import MockExamEmptyIndex from "./mock-exam-empty-index";
 import MockExamYearIndex from "./mock-exam-year-index";
+import ScienceMockExamIndex from "./science-mock-exam-index";
 
 const subjects = [
+  {
+    id: "science",
+    label: "Байгалийн ухаан",
+    title: "Байгалийн ухааны mock exam",
+    eyebrow: "SCIENCE / MOCK EXAM INDEX",
+    description: "Физик, Хими, Биологиос хоёр хичээл сонгон 80 минутын нэгдсэн шалгалт өгөөрэй.",
+  },
   {
     id: "mathematics",
     label: "Математик",
@@ -126,7 +134,9 @@ export default function MockExamIndex({
         </div>
       )}
 
-      {activeSubject.id === "mathematics" ||
+      {activeSubject.id === "science" ? (
+        <ScienceMockExamIndex />
+      ) : activeSubject.id === "mathematics" ||
       activeSubject.id === "physics" ||
       activeSubject.id === "chemistry" ||
       activeSubject.id === "biology" ||

@@ -5,6 +5,7 @@ import { physicsQuestionOptionCountsByPaper } from "../../../../features/mock-ex
 const defaultOptionCount = 8;
 
 export default function PhysicsQuestionPages({
+  answerPrefix = "",
   imageBaseUrl,
   year,
   sessionId,
@@ -50,6 +51,7 @@ export default function PhysicsQuestionPages({
                 />
               </figure>
               <PhysicsAnswerEntry
+                answerPrefix={answerPrefix}
                 optionCount={optionCount}
                 questionNumber={questionNumber}
               />

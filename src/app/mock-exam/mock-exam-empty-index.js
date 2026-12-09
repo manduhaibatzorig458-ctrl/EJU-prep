@@ -14,5 +14,5 @@ export default function MockExamEmptyIndex({ subjectLabel, courseLabel }) {
         {subjectLabel} {courseLabel ? `${courseLabel} ` : ""}хичээлийн жилийн шалгалтын жагсаалт хараахан нэмэгдээгүй байна.
       </p>
     </section>
-  );
+    )
 }

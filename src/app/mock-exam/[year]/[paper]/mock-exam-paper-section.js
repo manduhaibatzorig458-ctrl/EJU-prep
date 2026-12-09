@@ -4,11 +4,32 @@ import ChemistryQuestionPages from "./chemistry-question-pages";
 import GeneralSubjectQuestionPages from "./general-subject-question-pages";
 import MathematicsQuestionPages from "./mathematics-question-pages";
 import PhysicsQuestionPages from "./physics-question-pages";
+import ScienceSubjectTabs from "./science-subject-tabs";
 
-function PaperQuestionPages({ section, sessionId, year }) {
+function PaperQuestionPages({ section, sessionId, year, answerPrefix = "" }) {
+  if (section.type === "science") {
+    return (
+      <ScienceSubjectTabs
+        sections={section.sections.map(({ subjectId, subjectLabel, section: subjectSection }) => ({
+          subjectId,
+          subjectLabel,
+          content: (
+            <PaperQuestionPages
+              answerPrefix={`${subjectId}:`}
+              section={subjectSection}
+              sessionId={sessionId}
+              year={year}
+            />
+          ),
+        }))}
+      />
+    );
+  }
+
   if (section.type === "physics") {
     return (
       <PhysicsQuestionPages
+        answerPrefix={answerPrefix}
         imageBaseUrl={section.imageBaseUrl}
         questionCount={section.questionCount}
         sessionId={sessionId}
@@ -20,6 +41,7 @@ function PaperQuestionPages({ section, sessionId, year }) {
   if (section.type === "chemistry") {
     return (
       <ChemistryQuestionPages
+        answerPrefix={answerPrefix}
         imageBaseUrl={section.imageBaseUrl}
         sessionId={sessionId}
         year={year}
@@ -30,6 +52,7 @@ function PaperQuestionPages({ section, sessionId, year }) {
   if (section.type === "biology") {
     return (
       <BiologyQuestionPages
+        answerPrefix={answerPrefix}
         imageBaseUrl={section.imageBaseUrl}
         sessionId={sessionId}
         year={year}
@@ -96,6 +119,7 @@ export default function MockExamPaperSection({ section, sessionId, year }) {
     "biology",
     "chemistry",
     "general-subject",
+    "science",
   ].includes(section.type);
 
   return (

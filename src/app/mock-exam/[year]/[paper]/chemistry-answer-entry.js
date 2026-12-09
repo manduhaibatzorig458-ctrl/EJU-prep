@@ -5,7 +5,7 @@ import MockExamChoiceSelector from "./mock-exam-choice-selector";
 
 const answerOptionNumbers = Array.from({ length: 9 }, (_, index) => index + 1);
 
-export default function ChemistryAnswerEntry({ questionNumbers }) {
+export default function ChemistryAnswerEntry({ answerPrefix = "", questionNumbers }) {
   return (
     <section aria-label="Хариултын бөглөх хэсэг" className="p-4 sm:p-5">
       <div className="flex items-center gap-2 text-[#273243]">
@@ -23,7 +23,7 @@ export default function ChemistryAnswerEntry({ questionNumbers }) {
               {questionNumber}-р
             </span>
             <MockExamChoiceSelector
-              answerId={`question-${questionNumber}`}
+              answerId={`${answerPrefix}question-${questionNumber}`}
               options={answerOptionNumbers}
               questionNumber={questionNumber}
             />

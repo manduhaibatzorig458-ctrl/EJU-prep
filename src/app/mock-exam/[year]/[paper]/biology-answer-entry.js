@@ -5,7 +5,7 @@ import MockExamChoiceSelector from "./mock-exam-choice-selector";
 
 const answerOptionNumbers = Array.from({ length: 9 }, (_, index) => index + 1);
 
-export default function BiologyAnswerEntry({ questionNumbers }) {
+export default function BiologyAnswerEntry({ answerPrefix = "", questionNumbers }) {
   if (questionNumbers.length === 0) return null;
 
   return (
@@ -25,7 +25,7 @@ export default function BiologyAnswerEntry({ questionNumbers }) {
               {questionNumber}-р
             </span>
             <MockExamChoiceSelector
-              answerId={`question-${questionNumber}`}
+              answerId={`${answerPrefix}question-${questionNumber}`}
               options={answerOptionNumbers}
               questionNumber={questionNumber}
             />

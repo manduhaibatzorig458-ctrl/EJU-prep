@@ -2,7 +2,7 @@ import ChemistryAnswerEntry from "./chemistry-answer-entry";
 import MockExamMaterialCard, { formatQuestionRange } from "./mock-exam-material-card";
 import { getChemistryQuestionPages } from "../../../../features/mock-exam/data/chemistry-question-data";
 
-export default function ChemistryQuestionPages({ imageBaseUrl, year, sessionId }) {
+export default function ChemistryQuestionPages({ answerPrefix = "", imageBaseUrl, year, sessionId }) {
   const pages = getChemistryQuestionPages(year, sessionId);
 
   if (!imageBaseUrl || pages.length === 0) {
@@ -28,7 +28,7 @@ export default function ChemistryQuestionPages({ imageBaseUrl, year, sessionId }
               pageIndex={index}
               title={formatQuestionRange(questionNumbers)}
             >
-              <ChemistryAnswerEntry questionNumbers={questionNumbers} />
+              <ChemistryAnswerEntry answerPrefix={answerPrefix} questionNumbers={questionNumbers} />
             </MockExamMaterialCard>
           </li>
         );

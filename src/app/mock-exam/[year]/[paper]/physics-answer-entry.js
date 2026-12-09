@@ -3,7 +3,7 @@
 import { Pencil } from "lucide-react";
 import MockExamChoiceSelector from "./mock-exam-choice-selector";
 
-export default function PhysicsAnswerEntry({ questionNumber, optionCount }) {
+export default function PhysicsAnswerEntry({ answerPrefix = "", questionNumber, optionCount }) {
   const answerOptions = Array.from({ length: optionCount }, (_, index) => index + 1);
   const answerTitleId = `answer-entry-title-${questionNumber}`;
 
@@ -24,7 +24,7 @@ export default function PhysicsAnswerEntry({ questionNumber, optionCount }) {
       </p>
 
       <MockExamChoiceSelector
-        answerId={`question-${questionNumber}`}
+        answerId={`${answerPrefix}question-${questionNumber}`}
         className="mt-5"
         options={answerOptions}
         questionNumber={questionNumber}

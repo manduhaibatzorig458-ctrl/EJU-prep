@@ -28,11 +28,16 @@ function getEndTime(storageKey) {
 }
 
 export default function MockExamTimer({ examKey }) {
-  const { isExamSubmitted } = useMockExamGrading();
+  const { isExamSubmitted, submitExam } = useMockExamGrading();
   const isTimedMockExam = useIsTimedMockExam();
   const [remainingSeconds, setRemainingSeconds] = useState(EXAM_DURATION_SECONDS);
   const [isStopped, setIsStopped] = useState(false);
   const remainingSecondsRef = useRef(EXAM_DURATION_SECONDS);
+  const submitExamRef = useRef(submitExam);
+
+  useEffect(() => {
+    submitExamRef.current = submitExam;
+  }, [submitExam]);
 
   useEffect(() => {
     const endTimeKey = `eju-prep:mock-exam-end:${examKey}`;
@@ -91,8 +96,14 @@ export default function MockExamTimer({ examKey }) {
 
     const endTime = getEndTime(endTimeKey);
 
+    let hasSubmittedExpiredExam = false;
     function updateRemainingTime() {
-      displayRemainingTime(Math.max(0, Math.ceil((endTime - Date.now()) / 1000)));
+      const currentRemainingTime = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      displayRemainingTime(currentRemainingTime);
+      if (currentRemainingTime === 0 && !hasSubmittedExpiredExam) {
+        hasSubmittedExpiredExam = true;
+        submitExamRef.current({ allowEmpty: true });
+      }
     }
 
     updateRemainingTime();
