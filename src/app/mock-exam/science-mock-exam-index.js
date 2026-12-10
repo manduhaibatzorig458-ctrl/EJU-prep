@@ -5,26 +5,44 @@ import { ArrowRight, Check, FlaskConical } from "lucide-react";
 import { useState } from "react";
 import {
   getScienceExamYears,
+  getScienceSubjectExamYears,
   scienceSubjects,
 } from "../../features/mock-exam/data/science-exam-data";
 
 export default function ScienceMockExamIndex() {
   const [selectedSubjects, setSelectedSubjects] = useState([]);
+  const [activeSubjectId, setActiveSubjectId] = useState("");
   const examYears = getScienceExamYears(selectedSubjects);
+  const activeSubject = scienceSubjects.find((subject) => subject.id === activeSubjectId);
+  const activeSubjectExamYears = activeSubjectId
+    ? getScienceSubjectExamYears(activeSubjectId)
+    : [];
   const hasSelectedTwoSubjects = selectedSubjects.length === 2;
 
   function toggleSubject(subjectId) {
-    setSelectedSubjects((currentSubjects) => {
-      if (currentSubjects.includes(subjectId)) {
-        return currentSubjects.filter((currentSubject) => currentSubject !== subjectId);
+    if (selectedSubjects.includes(subjectId)) {
+      const remainingSubjects = selectedSubjects.filter((currentSubject) => currentSubject !== subjectId);
+      setSelectedSubjects(remainingSubjects);
+      if (activeSubjectId === subjectId) {
+        setActiveSubjectId(remainingSubjects[0] || "");
       }
-      if (currentSubjects.length === 2) return currentSubjects;
-      return [...currentSubjects, subjectId];
-    });
+      return;
+    }
+
+    if (selectedSubjects.length === 2) return;
+
+    const nextSubjects = [...selectedSubjects, subjectId];
+    setSelectedSubjects(nextSubjects);
+    if (!activeSubjectId) setActiveSubjectId(subjectId);
   }
 
   function createExamHref(year, paperId) {
     const query = new URLSearchParams({ science: selectedSubjects.join(",") });
+    return `/mock-exam/${year}/${paperId}?${query.toString()}`;
+  }
+
+  function createSubjectExamHref(subjectId, year, paperId) {
+    const query = new URLSearchParams({ subject: subjectId });
     return `/mock-exam/${year}/${paperId}?${query.toString()}`;
   }
 
@@ -78,39 +96,53 @@ export default function ScienceMockExamIndex() {
 
       {hasSelectedTwoSubjects ? (
         <div className="mt-5">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h3 className="m-0 text-base font-semibold text-[#273243]">
-                {selectedSubjects.map((subjectId) => scienceSubjects.find((subject) => subject.id === subjectId)?.label).join(" + ")}
-              </h3>
-              <p className="mb-0 mt-1 text-xs text-[#778391]">Хоёр хичээлийн нийт хугацаа: 80 минут</p>
-            </div>
-            <span className="rounded-full bg-[#f4f3ef] px-3 py-1.5 text-[11px] font-medium text-[#718090]">
-              {examYears.length} боломжтой жил
-            </span>
+          <div>
+            <h3 className="m-0 text-base font-semibold text-[#273243]">Хичээл бүрээр тусад нь өгөх</h3>
+            <p className="mb-0 mt-1 text-xs text-[#778391]">Физик, Хими, эсвэл Биологийн шалгалтыг бие даан сонгоно.</p>
           </div>
 
-          <ul className="m-0 mt-3 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
-            {examYears.map(({ year, papers }) => (
-              <li key={year}>
-                <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-[#e9e6de] bg-white p-4 shadow-[0_3px_12px_rgba(45,63,82,0.035)]">
-                  <h4 className="m-0 text-sm font-semibold text-[#273243]">{year} оны шалгалт</h4>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {papers.map((paper) => (
-                      <Link
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#f2f6fa] px-3.5 text-xs font-semibold text-[#426ca7] transition hover:bg-[#e5edf5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9]"
-                        href={createExamHref(year, paper.id)}
-                        key={paper.id}
-                      >
-                        {paper.label}
-                        <ArrowRight className="size-3.5" aria-hidden="true" />
-                      </Link>
-                    ))}
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ul>
+          <div aria-label="Тусдаа хичээлийн шалгалт сонгох" className="mt-3 inline-flex max-w-full gap-1 rounded-full bg-[#f0f1ef] p-1" role="tablist">
+            {selectedSubjects.map((subjectId) => {
+              const subject = scienceSubjects.find((item) => item.id === subjectId);
+              const isSelected = activeSubjectId === subjectId;
+              return (
+                <button
+                  aria-selected={isSelected}
+                  className={`min-h-10 rounded-full px-4 text-xs font-semibold transition sm:text-sm ${isSelected ? "bg-white text-[#355b90] shadow-sm" : "text-[#68727e] hover:text-[#273243]"}`}
+                  key={subjectId}
+                  onClick={() => setActiveSubjectId(subjectId)}
+                  role="tab"
+                  type="button"
+                >
+                  {subject?.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {activeSubject ? (
+            <ul className="m-0 mt-3 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3">
+              {activeSubjectExamYears.map(({ year, papers }) => (
+                <li key={year}>
+                  <article className="flex min-h-32 flex-col justify-between rounded-2xl border border-[#e9e6de] bg-white p-4 shadow-[0_3px_12px_rgba(45,63,82,0.035)]">
+                    <h4 className="m-0 text-sm font-semibold text-[#273243]">{activeSubject.label} · {year} он</h4>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {papers.map((paper) => (
+                        <Link
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#f2f6fa] px-3.5 text-xs font-semibold text-[#426ca7] transition hover:bg-[#e5edf5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9]"
+                          href={createSubjectExamHref(activeSubjectId, year, paper.id)}
+                          key={paper.id}
+                        >
+                          {paper.label}
+                          <ArrowRight className="size-3.5" aria-hidden="true" />
+                        </Link>
+                      ))}
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       ) : (
         <p className="mb-0 mt-4 rounded-xl bg-[#f5f6f6] px-4 py-3 text-xs leading-5 text-[#778391]" role="status">

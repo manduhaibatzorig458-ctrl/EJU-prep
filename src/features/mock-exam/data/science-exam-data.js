@@ -58,3 +58,17 @@ export function getScienceExamYears(subjectIds) {
     }))
     .filter(({ papers }) => papers.length > 0);
 }
+
+export function getScienceSubjectExamYears(subjectId) {
+  const subjectExamYears = examYearsBySubject[subjectId];
+  if (!subjectExamYears) return [];
+
+  return subjectExamYears
+    .map(({ year, papers }) => ({
+      year,
+      papers: papers.filter(({ id: paperId }) =>
+        answerKeyPaperKeys.has(`${year}-${paperId}`),
+      ),
+    }))
+    .filter(({ papers }) => papers.length > 0);
+}
