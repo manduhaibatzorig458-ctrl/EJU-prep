@@ -18,7 +18,9 @@ export default function ScienceMockExamIndex() {
       if (currentSubjects.includes(subjectId)) {
         return currentSubjects.filter((currentSubject) => currentSubject !== subjectId);
       }
-      if (currentSubjects.length === 2) return currentSubjects;
+      if (currentSubjects.length === 2) {
+        return [...currentSubjects.slice(1), subjectId];
+      }
       return [...currentSubjects, subjectId];
     });
   }
@@ -51,16 +53,19 @@ export default function ScienceMockExamIndex() {
             Шалгалтын хоёр хичээлийг сонгоно уу
             <span className="ml-2 font-normal text-[#89939e]">{selectedSubjects.length}/2</span>
           </legend>
+          {hasSelectedTwoSubjects ? (
+            <p className="mb-0 mt-1 text-[11px] text-[#778391]">
+              Өөр хичээл сонговол эхэлж сонгосон хичээл солигдоно.
+            </p>
+          ) : null}
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
             {scienceSubjects.map(({ id, label }) => {
               const isSelected = selectedSubjects.includes(id);
-              const isDisabled = selectedSubjects.length === 2 && !isSelected;
 
               return (
                 <button
                   aria-pressed={isSelected}
-                  className={`flex min-h-12 items-center gap-2.5 rounded-xl border px-3.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 ${isSelected ? "border-[#b5cbe0] bg-[#eef4f8] text-[#355b90]" : "border-[#e7e5df] bg-[#fcfbf8] text-[#536071] hover:border-[#c9d3dc]"}`}
-                  disabled={isDisabled}
+                  className={`flex min-h-12 items-center gap-2.5 rounded-xl border px-3.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5b91c9] focus-visible:ring-offset-2 ${isSelected ? "border-[#b5cbe0] bg-[#eef4f8] text-[#355b90]" : "border-[#e7e5df] bg-[#fcfbf8] text-[#536071] hover:border-[#c9d3dc]"}`}
                   key={id}
                   onClick={() => toggleSubject(id)}
                   type="button"
